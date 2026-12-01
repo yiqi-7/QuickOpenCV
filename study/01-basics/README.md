@@ -1,6 +1,8 @@
 # 01 · C++ OpenCV 基础操作
 
 - 教程：<https://www.runoob.com/opencv/cpp-opencv-basic.html>
+- 本地离线版：[教程原文.md](教程原文.md)（完整抓取，断网可读）
+- 独立构建：[`CMakeLists.txt`](CMakeLists.txt) + [`build.ps1`](build.ps1)
 - 难度：★☆☆☆☆
 - 与本仓库的关系：`src/00`～`src/03` 已经覆盖了大部分内容，这里用来**查漏补缺 + 换素材复现**。
 
@@ -44,8 +46,31 @@
 
 ## 代码放这里
 
+本单元的示例文件已经预创建在 `code/` 目录中；文件目前只保留练习说明，你负责把教程代码写进去：
+
 ```text
-study/01-basics/code/geometric.cpp
-        ↓
-.\build.ps1 01_basics_geometric -Run
+study/01-basics/code/01_read_display.cpp
+study/01-basics/code/02_save_image.cpp
+study/01-basics/code/03_image_properties.cpp
+study/01-basics/code/04_pixel_access.cpp
+study/01-basics/code/05_color_space.cpp
+study/01-basics/code/06_crop_resize.cpp
+study/01-basics/code/07_clone_draw.cpp
+study/01-basics/code/08_geometric_transform.cpp
 ```
+
+### 在本目录编译
+
+```powershell
+.\build.ps1 -List
+.\build.ps1 01_read_display -Run
+```
+
+也可以手动使用本目录的 `CMakeLists.txt`：
+
+```powershell
+cmake -S . -B build -G "Visual Studio 16 2019" -A x64 -DOpenCV_DIR=E:/opencv/cmake/opencv4
+cmake --build build --config Release --target 01_read_display
+```
+
+> 运行时脚本会自动把工作目录切换到仓库根目录，所以教程中的 `study/.../assets/` 和 `output/` 路径可以直接使用。

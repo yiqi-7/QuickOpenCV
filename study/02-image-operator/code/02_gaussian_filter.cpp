@@ -19,5 +19,19 @@ using namespace std;
 int main()
 {
     // TODO: 按教程原文完成本练习。
+    cv::Mat src = cv::imread("study/02-image-operator/assets/image.jpg", cv::IMREAD_GRAYSCALE);
+    if (src.empty()) {
+        cout << "图片打开失败" << endl;
+        return -1;
+    }
+
+    cv::Mat dst;
+    cv::GaussianBlur(src,dst, cv::Size(5, 5), 0); // 5x5的高斯滤波
+
+    imshow("Original Image", src);
+    imshow("Gaussian Image", dst);
+    waitKey(0);
+    destroyAllWindows();
+
     return 0;
 }

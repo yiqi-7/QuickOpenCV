@@ -24,6 +24,24 @@ using namespace std;
 
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    Mat image = cv::imread("study/02-image-operator/assets/test.jpg");
+    if (image.empty()) {
+        cout << "无法加载图像" << endl;
+        return -1;
+    }
+    
+    // 转化为灰度图像
+    Mat grayImage;
+    cvtColor(image, grayImage, COLOR_BGR2GRAY); 
+
+    Mat binaryImage;
+    threshold(grayImage, binaryImage, 127, 255,
+    THRESH_BINARY);
+
+    imshow("Original Image", image);
+    imshow("Binary Image", binaryImage);
+    waitKey(0);
+    destroyAllWindows();
+
     return 0;
 }

@@ -24,6 +24,24 @@ using namespace std;
 
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    Mat image = cv::imread("study/02-image-operator/assets/test.jpg");
+    if (image.empty()) {
+        cout << "无法加载图像" << endl;
+        return -1;
+    }
+
+    // 转化为灰度图像
+    Mat grayImage;
+    cvtColor(image, grayImage, COLOR_BGR2GRAY); 
+
+    // 边缘检测
+    Mat edges;
+    Canny(grayImage, edges, 100, 200); // 阈值1和2
+
+    imshow("Original Image", image);
+    imshow("Canny Image", edges);
+    waitKey(0);
+    destroyAllWindows();
+
     return 0;
 }

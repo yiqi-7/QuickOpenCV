@@ -24,6 +24,45 @@ using namespace std;
 
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    Mat image = cv::imread("study/02-image-operator/assets/test.jpg");
+    if (image.empty()) {
+        cout << "无法加载图像" << endl;
+        return -1;
+    }
+
+     // 转化为灰度图像
+    Mat grayImage;
+    cvtColor(image, grayImage, COLOR_BGR2GRAY); 
+
+    // 二值化
+    Mat binaryImage;
+    threshold(grayImage, binaryImage, 127, 255,
+    THRESH_BINARY);
+
+    // 查找轮廓
+    vector<vector<Point>> contours; // 存储所有点 
+    vector<Vec4i> hierarchy; // 存储轮廓的层级关系 
+    /*
+    hierarchy[il[0] 下一个同级轮廓的索引
+    hierarchy[il[1] 上一个同级轮廓的索引
+    hierarchy[il[2] 第一个子轮廓的索引
+    hierarchy[i][3] 父轮廓的索引
+    */
+    
+    // 查找轮廓
+    findContours(binaryImage, contours, hierarchy, RETR_TREE, CHAIN_APPROX_SIMPLE);
+
+    // 绘制轮廓 
+    Mat contourImage = Mat::zeros(image.size(), CV_8UC3); 
+    for (size_t i = 0; i < contours.size(); i++)
+    {
+        drawContours(contourImage, contours, i, Scalar(0,255, 0), 2);
+    }
+
+    imshow("Original Image", image);
+    imshow("Contours", contourImage);
+    waitKey(0);
+    destroyAllWindows();
+
     return 0;
 }

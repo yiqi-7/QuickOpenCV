@@ -1,6 +1,8 @@
 # 08 · C++ OpenCV 项目实战
 
 - 教程：<https://www.runoob.com/opencv/cpp-opencv-project-practice.html>
+- 本地离线版：[教程原文.md](教程原文.md)（完整抓取，断网可读）
+- 独立构建：[`CMakeLists.txt`](CMakeLists.txt) + [`build.ps1`](build.ps1)
 - 难度：★★★★☆
 - 目的：把前面 7 个模块串成能演示的完整功能，每个都可以单独作为一个小作品。
 
@@ -75,8 +77,32 @@ E:\opencv\Release\etc\haarcascades\haarcascade_eye.xml
 
 ## 代码放这里
 
+本单元的示例文件已经预创建在 `code/` 目录中；文件目前只保留练习说明，你负责把教程代码写进去：
+
 ```text
-study/08-projects/code/face_detect.cpp
-        ↓
-.\build.ps1 08_projects_face_detect -Run
+study/08-projects/code/01_grayscale_filter.cpp
+study/08-projects/code/02_gaussian_blur.cpp
+study/08-projects/code/04_face_detection.cpp
+study/08-projects/code/05_plate_detection.cpp
+study/08-projects/code/06_ar_overlay.cpp
+study/08-projects/code/07_motion_detection.cpp
+study/08-projects/code/08_object_tracking.cpp
+study/08-projects/code/09_yolo_detection.cpp
+study/08-projects/code/10_realtime_video_effect.cpp
 ```
+
+### 在本目录编译
+
+```powershell
+.\build.ps1 -List
+.\build.ps1 01_grayscale_filter -Run
+```
+
+也可以手动使用本目录的 `CMakeLists.txt`：
+
+```powershell
+cmake -S . -B build -G "Visual Studio 16 2019" -A x64 -DOpenCV_DIR=E:/opencv/cmake/opencv4
+cmake --build build --config Release --target 01_grayscale_filter
+```
+
+> 运行时脚本会自动把工作目录切换到仓库根目录，所以教程中的 `study/.../assets/` 和 `output/` 路径可以直接使用。

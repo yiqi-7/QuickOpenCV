@@ -23,22 +23,50 @@
 | 08 | [`08-projects/`](08-projects/README.md) | 项目实战 | [链接](https://www.runoob.com/opencv/cpp-opencv-project-practice.html) | ★★★★☆ | 综合运用 |
 | 09 | [`09-performance/`](09-performance/README.md) | 性能优化 | [链接](https://www.runoob.com/opencv/cpp-opencv-performance-optimization.html) | ★★★★☆ | 让前面写的东西真正快起来 |
 
+## 教程原文（离线备份）
+
+每个模块目录下都有一份 `教程原文.md`，是菜鸟教程对应页面的完整抓取（正文 + 全部代码块），
+断网也能看。文件开头标注了原文地址和抓取时间，内容以原站为准。
+
 ## 代码放哪、怎么编译
 
-每个模块下都有 `code/` 目录，你的 `.cpp` 放进去就会被自动编译：
+每个模块下都有 `code/` 目录。教程原文中的每个完整示例都已经预创建了同名 `.cpp` 文件；文件目前只保留练习说明，你把代码写进去即可。
+
+### 在仓库根目录编译
+
+根目录构建会给目标名前面加上模块名：
 
 ```text
-study/04-feature-detection/code/sift_homography.cpp
+study/01-basics/code/03_image_properties.cpp
                  ↓ 目标名 = 目录名(把 - 换成 _) + 文件名
-.\build.ps1 04_feature_detection_sift_homography -Run
+.\build.ps1 01_basics_03_image_properties -Run
 ```
 
 规则：
 
-- 目标名 = `<目录名下划线化>_<文件名>`，例如 `04_feature_detection_sift_homography`
-- 一个 `.cpp` 一个可执行文件，和 `src/` 完全一样
-- 程序运行时的工作目录是仓库根目录，所以 `assets/sample.jpg`、`output/xxx.png` 这类相对路径照常用
-- `.\build.ps1 -List` 会同时列出 `src/` 和 `study/` 的全部目标
+- 目标名 = `<目录名下划线化>_<文件名>`，例如 `04_feature_detection_03_sift`
+- 一个 `.cpp` 对应一个可执行文件
+- 程序运行时的工作目录是仓库根目录，所以教程中的素材和 `output/` 路径可以直接使用
+- 根目录的 `.\build.ps1 -List` 会同时列出 `src/` 和 `study/` 的全部目标
+
+### 在单元目录内编译
+
+每个模块目录都有自己的 `CMakeLists.txt` 和 `build.ps1`，可以直接进入该目录：
+
+```powershell
+cd study/01-basics
+.\build.ps1 -List
+.\build.ps1 03_image_properties -Run
+```
+
+单元内构建的目标名只使用 `.cpp` 文件名。也可以手动使用 CMake：
+
+```powershell
+cmake -S . -B build -G "Visual Studio 16 2019" -A x64 -DOpenCV_DIR=E:/opencv/cmake/opencv4
+cmake --build build --config Release --target 03_image_properties
+```
+
+预创建的 `.cpp` 文件目前只保留注释说明；在你写入 `main()` 之前直接构建会出现链接器缺少入口点，这是正常的。
 
 ## 本机可用的 OpenCV 模块
 

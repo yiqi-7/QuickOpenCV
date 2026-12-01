@@ -5,3 +5,12 @@
 *.user
 *.suo
 .vscode/.cache/
+
+# Per-topic standalone CMake build trees and practice outputs
+study/*/build/
+study/*/code/*.jpg
+study/*/code/*.jpeg
+study/*/code/*.png
+study/*/code/*.bmp
+study/*/code/*.avi
+study/*/code/*.mp4

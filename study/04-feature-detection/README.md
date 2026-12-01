@@ -1,6 +1,8 @@
 # 04 · C++ OpenCV 特征检测
 
 - 教程：<https://www.runoob.com/opencv/cpp-opencv-feature-detection.html>
+- 本地离线版：[教程原文.md](教程原文.md)（完整抓取，断网可读）
+- 独立构建：[`CMakeLists.txt`](CMakeLists.txt) + [`build.ps1`](build.ps1)
 - 难度：★★★☆☆
 - 与本仓库的关系：`src/07` 已经做过 ORB + `BFMatcher` + `drawMatches`，这里补**角点、SIFT、单应矩阵**。
 
@@ -65,8 +67,32 @@
 
 ## 代码放这里
 
+本单元的示例文件已经预创建在 `code/` 目录中；文件目前只保留练习说明，你负责把教程代码写进去：
+
 ```text
-study/04-feature-detection/code/sift_homography.cpp
-        ↓
-.\build.ps1 04_feature_detection_sift_homography -Run
+study/04-feature-detection/code/01_harris.cpp
+study/04-feature-detection/code/02_shi_tomasi.cpp
+study/04-feature-detection/code/03_sift.cpp
+study/04-feature-detection/code/04_surf.cpp
+study/04-feature-detection/code/05_orb.cpp
+study/04-feature-detection/code/06_bf_matcher.cpp
+study/04-feature-detection/code/07_flann_matcher.cpp
+study/04-feature-detection/code/08_radius_match.cpp
+study/04-feature-detection/code/09_geometric_filter.cpp
 ```
+
+### 在本目录编译
+
+```powershell
+.\build.ps1 -List
+.\build.ps1 01_harris -Run
+```
+
+也可以手动使用本目录的 `CMakeLists.txt`：
+
+```powershell
+cmake -S . -B build -G "Visual Studio 16 2019" -A x64 -DOpenCV_DIR=E:/opencv/cmake/opencv4
+cmake --build build --config Release --target 01_harris
+```
+
+> 运行时脚本会自动把工作目录切换到仓库根目录，所以教程中的 `study/.../assets/` 和 `output/` 路径可以直接使用。

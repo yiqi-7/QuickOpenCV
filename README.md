@@ -32,18 +32,20 @@ OpenCV 官方模块列表：<https://docs.opencv.org/4.12.0/>
 
 ## 2. 分支说明（先看这一节）
 
-仓库有两个分支，用途完全不同：
+仓库目前有三个分支，用途完全不同：
 
 | 分支 | 内容 | 适合谁 |
 |---|---|---|
 | **`main`** | `src/` 下 11 个练习**全是空壳**（只有本课目标、API 提示、TODO 和验收标准） | 想自己动手实现的学习者 |
 | **`solution`** | 这 11 个练习的**完整可运行实现** | 卡住时对照参考，**不要直接抄** |
+| **`practice`** | 在 `study/` 进阶学习区写的练习代码 | 继续练习 C++ OpenCV 的学习者 |
 
 建议的学习顺序：先在 `main` 上自己写，写不出来时再切到 `solution` 只看卡住的那一课。
 
 ```powershell
 git switch solution      # 想看参考实现时
 git switch main          # 回到空壳状态自己写
+git switch practice      # 在 study/ 学习区继续练习
 ```
 
 `docs/动手学OpenCV_自学手册.md` 里本来就包含每课的完整源码和逐段讲解，
@@ -222,3 +224,28 @@ DNN 需要学生自行准备 ONNX 模型与输入图像：
 3. 编译、运行，对照该课的「运行结果」和「验收标准」。
 4. 卡住超过 15 分钟，再回手册看那一课的代码，只对比差异。
 5. 依次完成 00 → 10；最后独立完成 `10_realtime_tool.cpp`，并加上手册 11.5 的拓展功能。
+
+## 10. 进阶学习区（study/）
+
+`src/` 的 11 课完成后，按菜鸟教程 C++ OpenCV 的 9 个模块继续：
+
+| 目录 | 主题 | 教程 |
+|---|---|---|
+| `study/01-basics/` | 基础操作 | [链接](https://www.runoob.com/opencv/cpp-opencv-basic.html) |
+| `study/02-image-operator/` | 图像处理 | [链接](https://www.runoob.com/opencv/cpp-opencv-image-operator.html) |
+| `study/03-basic-modules/` | 基本模块 | [链接](https://www.runoob.com/opencv/cpp-opencv-basic-modules.html) |
+| `study/04-feature-detection/` | 特征检测 | [链接](https://www.runoob.com/opencv/cpp-opencv-feature-detection.html) |
+| `study/05-advanced-image/` | 高级图像处理 | [链接](https://www.runoob.com/opencv/cpp-opencv-advanced-image-processing.html) |
+| `study/06-video/` | 视频处理 | [链接](https://www.runoob.com/opencv/cpp-opencv-video.html) |
+| `study/07-ml-dl/` | 机器学习与深度学习 | [链接](https://www.runoob.com/opencv/cpp-opencv-ml-deep-learning.html) |
+| `study/08-projects/` | 项目实战 | [链接](https://www.runoob.com/opencv/cpp-opencv-project-practice.html) |
+| `study/09-performance/` | 性能优化 | [链接](https://www.runoob.com/opencv/cpp-opencv-performance-optimization.html) |
+
+每个目录都有 `README.md`（知识点清单 + 关键 API + 动手任务 + 常见坑）和 `code/`（放你的代码）。
+`study/<模块>/code/*.cpp` 会被自动编译，目标名是 `<模块>_<文件名>`：
+
+```powershell
+.\build.ps1 04_feature_detection_sift_homography -Run
+```
+
+总览见 [`study/README.md`](study/README.md)。

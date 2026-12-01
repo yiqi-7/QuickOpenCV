@@ -12,7 +12,10 @@ if(MSVC)
     add_compile_options(/utf-8)
 endif()
 
-find_package(OpenCV 4 REQUIRED)
+find_package(OpenCV 4 REQUIRED COMPONENTS
+    core imgproc imgcodecs highgui videoio video
+    features2d flann calib3d dnn ml objdetect photo
+    OPTIONAL_COMPONENTS xfeatures2d ximgproc stitching tracking optflow bgsegm xphoto)
 message(STATUS "OpenCV version: ${OpenCV_VERSION}")
 message(STATUS "OpenCV include dirs: ${OpenCV_INCLUDE_DIRS}")
 
@@ -35,4 +38,19 @@ endif()
 foreach(cv_source IN LISTS CV_EXAMPLE_SOURCES)
     get_filename_component(cv_target "${cv_source}" NAME_WE)
     add_cv_example(${cv_target} ${cv_source})
+endforeach()
+
+# 进阶学习区 study/<模块>/code/*.cpp 同样各编译成一个可执行目标。
+# 目标名 = <模块目录名把 - 换成 _>_<文件名>，例如 04_feature_detection_sift_homography。
+file(GLOB STUDY_EXAMPLE_SOURCES CONFIGURE_DEPENDS
+     "${CMAKE_CURRENT_SOURCE_DIR}/study/*/code/*.cpp")
+
+foreach(study_source IN LISTS STUDY_EXAMPLE_SOURCES)
+    get_filename_component(study_name "${study_source}" NAME_WE)
+    get_filename_component(study_code_dir "${study_source}" DIRECTORY)
+    get_filename_component(study_topic_dir "${study_code_dir}" DIRECTORY)
+    get_filename_component(study_topic "${study_topic_dir}" NAME)
+    string(REPLACE "-" "_" study_prefix "${study_topic}")
+    message(STATUS "study target: ${study_prefix}_${study_name}")
+    add_cv_example("${study_prefix}_${study_name}" "${study_source}")
 endforeach()

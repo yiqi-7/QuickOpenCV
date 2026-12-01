@@ -49,10 +49,21 @@ function Find-CMake {
     throw 'cmake not found. Add CMake to PATH, or install it and retry.'
 }
 
-# Targets are exactly the .cpp files in src/ (one executable per file).
+# Targets are exactly the .cpp files in src/ plus study/<topic>/code/*.cpp.
 function Get-Targets {
+    $names = @()
+
     Get-ChildItem -LiteralPath (Join-Path $Root 'src') -Filter *.cpp -ErrorAction SilentlyContinue |
-        ForEach-Object { $_.BaseName } | Sort-Object
+        ForEach-Object { $names += $_.BaseName }
+
+    Get-ChildItem -LiteralPath (Join-Path $Root 'study') -Directory -ErrorAction SilentlyContinue |
+        ForEach-Object {
+            $topic = $_.Name -replace '-', '_'
+            Get-ChildItem -LiteralPath (Join-Path $_.FullName 'code') -Filter *.cpp -ErrorAction SilentlyContinue |
+                ForEach-Object { $names += "${topic}_$($_.BaseName)" }
+        }
+
+    $names | Sort-Object -Unique
 }
 
 $cmake = Find-CMake
@@ -60,9 +71,9 @@ $cmake = Find-CMake
 if ($List) {
     $targets = Get-Targets
     if (-not $targets) {
-        Write-Host 'No .cpp files in src/ yet - create one, then run .\build.ps1' -ForegroundColor Yellow
+        Write-Host 'No .cpp files yet - create one in src/ or study/<topic>/code/, then run .\build.ps1' -ForegroundColor Yellow
     } else {
-        Write-Host 'Available targets (from src/*.cpp):'
+        Write-Host 'Available targets (src/*.cpp and study/*/code/*.cpp):'
         $targets | ForEach-Object { Write-Host "  $_" }
     }
     exit 0
@@ -102,7 +113,8 @@ if ($code -ne 0) {
         Write-Host "No src/$Target.cpp exists, so target '$Target' does not exist. Available targets:" -ForegroundColor Yellow
         $known | ForEach-Object { Write-Host "  $_" }
         Write-Host ''
-        Write-Host 'Target names come from file names and use underscores, e.g. 00_first_program (not 00_first-program).'
+        Write-Host 'src/ targets use the file name, e.g. 00_first_program (not 00_first-program).'
+        Write-Host 'study/ targets are <topic>_<file>, e.g. 04_feature_detection_sift_homography.'
     } elseif ($Target) {
         Write-Host "Target '$Target' exists: the failure is in your code - read the compiler output above."
     }

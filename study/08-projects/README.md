@@ -1,0 +1,82 @@
+# 08 · C++ OpenCV 项目实战
+
+- 教程：<https://www.runoob.com/opencv/cpp-opencv-project-practice.html>
+- 难度：★★★★☆
+- 目的：把前面 7 个模块串成能演示的完整功能，每个都可以单独作为一个小作品。
+
+## 项目清单
+
+### 项目 1：人脸检测（最经典，素材齐全）
+
+- [ ] `CascadeClassifier` 加载 Haar 模型
+- [ ] `detectMultiScale` 检测，调 `scaleFactor` / `minNeighbors` / `minSize`
+- [ ] 画出人脸框，统计人数
+
+本机的级联模型文件在：
+
+```text
+E:\opencv\Release\etc\haarcascades\haarcascade_frontalface_default.xml
+E:\opencv\Release\etc\haarcascades\haarcascade_eye.xml
+```
+
+用 `assets/sample.jpg` 或摄像头实时检测都可以。
+
+### 项目 2：文档扫描仪（透视矫正）
+
+- [ ] 灰度 → 高斯 → Canny → 找轮廓 → `approxPolyDP` 找四边形
+- [ ] `getPerspectiveTransform` + `warpPerspective` 把文档拉正
+- [ ] 转灰度 + 自适应阈值，得到“扫描件”效果
+
+素材：`assets/sudoku.png`
+
+### 项目 3：物体识别（模板匹配 + 特征匹配两种做法）
+
+- [ ] 模板匹配版：`matchTemplate` + `minMaxLoc`
+- [ ] 特征匹配版：SIFT + ratio test + `findHomography` + RANSAC
+- [ ] 在同一张场景图上对比两种方法：模板匹配对旋转/缩放鲁棒性差，特征匹配更好
+
+素材：`assets/box.png` + `assets/box_in_scene.png`
+
+### 项目 4：全景拼接
+
+- [ ] `Stitcher::create` 拼接多张有重叠的图
+- [ ] 用同一张图水平平移生成“伪全景”数据来测试
+- [ ] 保存拼接结果，观察接缝和黑边
+
+### 项目 5：实时马赛克/隐私打码
+
+- [ ] 摄像头读帧 → 检测人脸 → 对人脸区域 `resize` 缩小再放大
+- [ ] 或者用均值/高斯模糊替换面部
+- [ ] `waitKey` 加按键切换“马赛克 / 模糊 / 关闭”
+
+### 项目 6（选做）：二维码识别
+
+- [ ] `QRCodeDetector::detectAndDecode`
+- [ ] 理解它需要相对清晰的正面二维码；本机没有 `wechat_qrcode` 的模型文件，只能用内置实现
+
+## 关键 API
+
+| API | 用途 | 注意 |
+|---|---|---|
+| `CascadeClassifier` | Haar 检测 | `load` 失败时 `empty()` 为 true |
+| `detectMultiScale` | 多尺度检测 | 返回 `vector<Rect>` |
+| `approxPolyDP` | 找四边形 | 先用弧长算 epsilon |
+| `getPerspectiveTransform` | 四点透视 | 输入输出各 4 个 `Point2f` |
+| `QRCodeDetector` | 二维码 | `detectAndDecode` 一步到位 |
+| `Stitcher::stitch` | 拼接 | 检查返回状态码 |
+
+## 常见坑
+
+- Haar 检测输入必须是灰度图，传彩色图会断言失败
+- `detectMultiScale` 的 `minNeighbors` 太小会大量误检，3～5 比较稳妥
+- 透视变换的四个点顺序必须一致（左上、右上、右下、左下），顺序错了图会被翻转
+- 摄像头 + 检测的循环里，检测很慢时不要每帧都检测，可以隔帧检测、中间帧复用结果
+- 静态构建下 `wechat_qrcode` 需要额外模型文件，没配置时不要直接调用
+
+## 代码放这里
+
+```text
+study/08-projects/code/face_detect.cpp
+        ↓
+.\build.ps1 08_projects_face_detect -Run
+```

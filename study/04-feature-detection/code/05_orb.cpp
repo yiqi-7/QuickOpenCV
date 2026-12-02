@@ -21,6 +21,18 @@
 
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    cv::Mat src = cv::imread("study/04-feature-detection/assets/image.jpg", cv::IMREAD_GRAYSCALE); 
+    std::vector<cv::KeyPoint> keypoints;
+    cv::Mat desriptors;
+
+    // ORB 特征点检测
+    cv::Ptr<cv::ORB> orb = cv::ORB::create();
+    orb->detectAndCompute(src, cv::noArray(), keypoints, desriptors);
+
+    // 绘制特征点
+    cv::Mat output;
+    cv::drawKeypoints(src, keypoints, output);
+    cv::imshow("ORB Keypoints", output);
+    cv::waitKey(0);
     return 0;
 }

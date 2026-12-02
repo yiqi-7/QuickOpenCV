@@ -27,7 +27,14 @@ int main()
     cv::Mat desriptors;
 
     // SIFT 特征点检测
-    
+    cv::Ptr<cv::SIFT> sift = cv::SIFT::create();
+    sift->detectAndCompute(src, cv::noArray(), keypoints, desriptors);
+
+    // 绘制特征点
+    cv::Mat output;
+    cv::drawKeypoints(src, keypoints, output);
+    cv::imshow("SIFT Keypoints", output);
+    cv::waitKey(0);
 
     return 0;
 }

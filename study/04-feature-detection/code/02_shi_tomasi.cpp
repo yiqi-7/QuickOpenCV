@@ -24,6 +24,21 @@ using namespace std;
 
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    cv::Mat src = cv::imread("study/04-feature-detection/assets/image.jpg");
+    cv::Mat grayImage;
+    cvtColor(src, grayImage, COLOR_BGR2GRAY);
+    std::vector<cv::Point2f> corners;
+
+    //  Shi-Tomasi角点检测
+    cv::goodFeaturesToTrack(grayImage, corners, 100, 0.01, 10);
+
+    // 绘制角点
+    for (size_t i = 0; i < corners.size(); i++) {
+        cv::circle(src, corners[i], 5, cv::Scalar(0, 0, 255), 5);
+    }
+
+    cv::imshow("Shi-Tomasi Corners", src);
+    cv::waitKey(0);
+    
     return 0;
 }

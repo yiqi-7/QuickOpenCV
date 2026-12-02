@@ -24,6 +24,31 @@ using namespace std;
 
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    cv::Mat src = cv::imread("study/04-feature-detection/assets/image.jpg", cv::IMREAD_GRAYSCALE);
+    cv::Mat dst, dst_norm;
+
+    // Harris角点检测
+    cv::cornerHarris(src, dst, 2, 3, 0.04);
+
+    // 归一化显示
+    cv::normalize(dst, dst_norm, 0, 1, cv::NORM_MINMAX, CV_32FC1, cv::Mat());
+
+    cv::Mat result;
+    cvtColor(src, result, COLOR_GRAY2BGR);
+    // 编译归一化后端响应矩阵 
+    for (int y = 0; y < dst_norm.rows; y++) {
+        for (int x = 0; x < dst_norm.cols; x++) {
+            if (dst_norm.at<float>(y, x) > 0.8) {
+                circle(result, Point(x, y), 10, Scalar(0, 0, 255), 2);
+            }
+        }
+    }
+
+    // cv::imshow("Origianl Image", src);
+    cv::imshow("Harris Corner", result);
+    // cv::imshow("Harris Corners", dst);
+    cv::imshow("Harris Response", dst_norm);
+    cv::waitKey(0);
+
     return 0;
 }

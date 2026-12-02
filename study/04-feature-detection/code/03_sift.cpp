@@ -17,13 +17,17 @@
 // ============================================================================
 
 #include <opencv2/opencv.hpp>
-#include <iostream>
+#include <opencv2/xfeatures2d.hpp>
 
-using namespace cv;
-using namespace std;
 
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    cv::Mat src = cv::imread("study/04-feature-detection/assets/image.jpg", cv::IMREAD_GRAYSCALE); 
+    std::vector<cv::KeyPoint> keypoints;
+    cv::Mat desriptors;
+
+    // SIFT 特征点检测
+    
+
     return 0;
 }

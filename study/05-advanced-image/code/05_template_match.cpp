@@ -24,6 +24,26 @@ using namespace std;
 
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    Mat image = imread("study/05-advanced-image/assets/scene.jpg");
+    Mat temp = imread("study/05-advanced-image/assets/template.jpg");
+    if (image.empty() || temp.empty()) {
+        cout << "图片加载错误" << endl;
+        return -1;
+    }
+
+    Mat result;
+    matchTemplate(image, temp, result, TM_CCOEFF_NORMED);
+
+    // 找到最佳匹配位置
+    double minVal, maxVal;
+    Point minLoc, maxLoc;
+    minMaxLoc(result, &minVal, &maxVal, &minLoc, &maxLoc);
+
+    // 绘制矩形框
+    rectangle(image, maxLoc, Point(maxLoc.x + temp.cols, maxLoc.y + temp.rows), Scalar(0, 255, 0), 2);
+
+    imshow("Template Matching", image);
+    waitKey(0);
+
     return 0;
 }

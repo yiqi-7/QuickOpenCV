@@ -24,6 +24,32 @@ using namespace std;
 
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    Mat image = imread("study/05-advanced-image/03_morphology/object.image");
+    if (image.empty()) {
+        cout << "图片加载错误" << endl;
+        return -1;
+    }
+
+    Mat gray;
+    cvtColor(image, gray, COLOR_BGR2GRAY);
+    Mat binary;
+    threshold(gray, binary, 0, 255, THRESH_BINARY_INV + THRESH_OTSU);
+
+    // 定义核
+    Mat kernel = getStructuringElement(MORPH_RECT, Size(5, 5));
+
+    // 开运算
+    Mat opened;
+    morphologyEx(binary, opened, MORPH_OPEN, kernel);
+
+    // 闭运算
+    Mat closed;
+    morphologyEx(binary, closed, MORPH_CLOSE, kernel);
+
+    imshow("Origianl Binary", binary);
+    imshow("Opened Image", opened);
+    imshow("Closed Image", closed);
+    waitKey(0);
+
     return 0;
 }

@@ -24,6 +24,22 @@ using namespace std;
 
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    Mat image = imread("study/05-advanced-image/assets/low_contrast.jpg");
+    if (image.empty()) {
+        cout << "打开文件失败" << endl;
+        return -1;
+    }
+
+    Mat gray;
+    cvtColor(image, gray, COLOR_BGR2GRAY);
+
+    // 直方图均衡化 
+    Mat equalied;
+    equalizeHist(gray, equalied);
+
+    imshow("Origianl Image", gray);
+    imshow("Equalied Image", equalied);
+    waitKey(0);
+   
     return 0;
 }

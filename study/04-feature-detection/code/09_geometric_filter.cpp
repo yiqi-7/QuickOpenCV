@@ -17,10 +17,51 @@
 // ============================================================================
 
 #include <opencv2/opencv.hpp>
-#include <iostream>
+#include <opencv2/xfeatures2d.hpp>
 
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    cv::Mat src1 = cv::imread("study/04-feature-detection/assets/image1.jpg");
+    cv::Mat src2 = cv::imread("study/04-feature-detection/assets/image2.jpg");
+    std::vector<cv::KeyPoint> keypoints1, keypoints2;
+    cv::Mat descriptors1, descriptors2;
+
+    // SIFT特征点检测
+    cv::Ptr<cv::SIFT> sift = cv::SIFT::create();
+    sift->detectAndCompute(src1, cv::noArray(), keypoints1, descriptors1);
+    sift->detectAndCompute(src2, cv::noArray(), keypoints2, descriptors2);
+
+    // BFMatcher 匹配 
+    cv::BFMatcher matcher(cv::NORM_L2);
+    std::vector<cv::DMatch> matches;
+    // 基于距离的筛选
+    matcher.match(descriptors1, descriptors2, matches);
+    
+    // 基于几何约束的筛选
+    std::vector<cv::Point2f> points1, points2;
+    for (size_t i = 0; i < matches.size(); i++) {
+        points1.push_back(keypoints1[matches[i].queryIdx].pt);
+        points2.push_back(keypoints2[matches[i].queryIdx].pt);
+    }
+
+    cv::Mat mask;
+    // 从匹配点中提出外点
+    cv::findHomography(points1, points2, cv::RANSAC, 3, mask);
+
+    // 筛选匹配对
+    std::vector<cv::DMatch> good_matches;
+    for (size_t i = 0; i < matches.size(); i++) {
+        if(mask.at<uchar>(i)) {
+            good_matches.push_back(matches[i]);
+        }
+    }
+
+    // 绘制匹配结果
+    cv::Mat output;
+    cv::drawMatches(src1, keypoints1, src2, keypoints2, good_matches, output);
+
+    cv::imshow("Filtered Matches", output);
+    cv::waitKey(0);
+
     return 0;
 }

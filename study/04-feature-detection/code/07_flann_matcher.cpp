@@ -17,10 +17,31 @@
 // ============================================================================
 
 #include <opencv2/opencv.hpp>
-#include <iostream>
+#include <opencv2/xfeatures2d.hpp>
 
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    cv::Mat src1 = cv::imread("study/04-feature-detection/assets/image1.jpg");
+    cv::Mat src2 = cv::imread("study/04-feature-detection/assets/image2.jpg");
+    std::vector<cv::KeyPoint> keypoints1, keypoints2;
+    cv::Mat descriptors1, descriptors2;
+
+    // SIFT特征点检测
+    cv::Ptr<cv::SIFT> sift = cv::SIFT::create();
+    sift->detectAndCompute(src1, cv::noArray(), keypoints1, descriptors1);
+    sift->detectAndCompute(src2, cv::noArray(), keypoints2, descriptors2);
+
+    // FLANN 匹配 
+    cv::FlannBasedMatcher matcher;
+    std::vector<cv::DMatch> mathces;
+    matcher.match(descriptors1, descriptors2, mathces);
+
+    // 绘制匹配结果
+    cv::Mat output;
+    cv::drawMatches(src1, keypoints1, src2, keypoints2, mathces, output);
+
+    cv::imshow("FLANN Matches", output);
+    cv::waitKey(0);
+
     return 0;
 }

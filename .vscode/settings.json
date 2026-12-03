@@ -1,14 +1,26 @@
 {
-    "cmake.useCMakePresets": "always",
+    "cmake.useCMakePresets": "never",
     "cmake.configureOnOpen": true,
     "cmake.buildDirectory": "${workspaceFolder}/build",
     "C_Cpp.default.cppStandard": "c++17",
     "C_Cpp.default.intelliSenseMode": "windows-msvc-x64",
     "C_Cpp.default.includePath": [
         "${workspaceFolder}/src",
+        "${workspaceFolder}/study",
+        "${workspaceFolder}/study/**/code",
         "E:/opencv/Release/include"
     ],
+    "C_Cpp.default.compilerPath": "E:/Coding Tools/Visual Studio/2019/Community/VC/Tools/MSVC/14.29.30133/bin/Hostx64/x64/cl.exe", 
+    "C_Cpp.default.browse.limitSymbolsToIncludedHeaders": true,
+    "C_Cpp.intelliSenseEngine": "default",
     "C_Cpp.errorSquiggles": "enabled",
+    "[cpp]": {
+        "editor.quickSuggestions": {
+            "other": true,
+            "comments": false,
+            "strings": true
+        }
+    },
     "files.encoding": "utf8",
     "files.associations": {
         "*.cpp": "cpp"

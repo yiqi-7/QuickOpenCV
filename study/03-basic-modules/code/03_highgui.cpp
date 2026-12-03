@@ -24,6 +24,18 @@ using namespace std;
 
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    cv::Mat image = imread("study/03-basic-modules/assets/test.jpg");
+    if (image.empty()) return -1;
+
+    // 创建窗口并显示图片
+    namedWindow("Display Window", WINDOW_AUTOSIZE);
+    imshow("Display Window", image);
+
+    // 等待按键
+    waitKey(0);
+    
+    // 关闭所有窗口
+    destroyAllWindows();
+    
     return 0;
 }

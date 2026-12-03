@@ -24,6 +24,27 @@ using namespace std;
 
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    VideoCapture cap(0);
+    if (!cap.isOpened()) return -1; 
+
+    Mat frame;
+    while (true) {
+        cap >> frame;
+        if (frame.empty()) {
+            cout << "摄像头打开失败" << endl;
+            break;
+        }
+        
+        // 显示帧
+        imshow("Camera Feed", frame); 
+
+        // 按下esc退出
+        if (waitKey(30) == 27) break;
+    }
+
+    // 释放摄像头
+    cap.release();
+    destroyAllWindows();
+
     return 0;
 }

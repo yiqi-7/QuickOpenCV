@@ -48,7 +48,7 @@
 
 1. 造两类二维点（比如以 (2,2) 和 (8,8) 为中心的高斯分布），用 KNN 和 SVM 各训练一次，把决策边界画出来存图
 2. 把训练好的 SVM 用 `save` 存到 `output/07_svm.yml`，重启程序后再 `load` 并预测同一个点，结果应该一致
-3. 用 `assets/tiny_classifier.onnx` 跑推理，取出 1000 维输出，打印 top-5 的索引和分数
+3. 用 `study/07-ml-dl/assets/mobilenetv2-7.onnx` 跑推理，取出 1000 维输出，打印 top-5 的类别名和概率（`image.jpg` 应识别为 lemon）
 
 ## 常见坑
 
@@ -56,7 +56,8 @@
 - 标签类型是 `CV_32S` 不是 `CV_32F`（分类任务）
 - `ANN_MLP::setLayerSizes` 的 `Mat` 要包含输入层和输出层，例如 `Mat({3, 8, 2})`
 - DNN 的 `blobFromImage` 参数（尺寸、缩放、`swapRB`）必须和模型导出时一致，否则推理不报错但结果全错
-- `assets/tiny_classifier.onnx` 是随机权重的测试模型，形状真实但**没有语义**，不要拿它的分类结果当真
+- `study/07-ml-dl/assets/mobilenetv2-7.onnx` 输出的是**未归一化的 logits**，必须自己做 softmax 才是概率；不做会看到超过 100% 的分数
+- `study/07-ml-dl/assets/tiny_classifier.onnx` 是随机权重的测试模型，形状真实但**没有语义**，不要拿它的分类结果当真
 
 ## 代码放这里
 

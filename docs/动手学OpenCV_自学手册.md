@@ -1237,13 +1237,36 @@ int main(int argc, char** argv)
 
 模型在训练时约定了：输入尺寸、通道顺序（RGB 还是 BGR）、是否归一化、均值方差、是否裁剪。
 `blobFromImage` 只是把这些操作暴露成参数，**参数填错不会报错，但结果全错**。
-示例里的 640×640 + `1/255` + `swapRB=true` 只是演示值。
+示例里的 640×640 + `1/255` + `swapRB=true` 只是演示值，对应 `assets/tiny_classifier.onnx`。
+
+换成仓库里的真实模型 `study/03-basic-modules/assets/mobilenetv2-7.onnx` 时，参数要改成：
+
+```cpp
+// ImageNet 标准归一化 (x/255 - mean) / std，统一取 std = 0.226
+// blobFromImage 计算 (img - mean) * scale，所以 scale = 1/(255*std)，mean = 均值/std
+const double std_val = 0.226;
+cv::Mat blob = cv::dnn::blobFromImage(
+    image,
+    1.0 / (255.0 * std_val),
+    cv::Size(224, 224),
+    cv::Scalar(0.485 / std_val, 0.456 / std_val, 0.406 / std_val),
+    true, false);
+```
+
+而且它的输出是**未归一化的 logits**，要自己做 softmax 才是概率；直接按百分比打印会出现 1197% 这种数字。
 
 ### 10.4 运行结果
 
+仓库自带两个 ONNX 模型，可以直接运行：
+
 ```powershell
-.\build\Release\09_dnn_onnx.exe                      # 打印用法，退出码 0
-.\build\Release\09_dnn_onnx.exe assets\model.onnx assets\sample.jpg
+.\build\Release\09_dnn_onnx.exe                                              # 打印用法，退出码 0
+
+# 随机权重模型：验证流程，输出无实际意义
+.\build\Release\09_dnn_onnx.exe assets\tiny_classifier.onnx assets\sample.jpg
+
+# 真实模型：MobileNetV2，13.6 MB
+.\build\Release\09_dnn_onnx.exe study\03-basic-modules\assets\mobilenetv2-7.onnx assets\sample.jpg
 ```
 
 有模型时输出类似：
@@ -1258,7 +1281,8 @@ Shape: 1x84x8400
 
 - 预处理参数照抄：模型要 `1/255` 你给 `1.0`，要 RGB 你给 BGR。
 - 输出形状和你猜的不一样：**必须查模型文档**，后处理无法通用。
-- 本课程不附带模型文件（体积与许可问题），可先验证"无参数/错误路径"的行为。
+- 把 `tiny_classifier.onnx` 的分类结果当真：它是随机权重，形状真实但没有语义。要看真实效果请用 `mobilenetv2-7.onnx`。
+- 忘了 softmax：MobileNetV2 输出 logits，不归一化会打印出超过 100% 的"概率"。
 
 ---
 

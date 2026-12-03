@@ -16,7 +16,7 @@
 //   程序能编译运行，且 **主要功能** 的效果能在窗口里看到
 // ============================================================================
 
-#include <opencv2/opencv.hpp>
+#include <opencv2/core.hpp>
 #include <iostream>
 
 using namespace cv;
@@ -24,6 +24,14 @@ using namespace std;
 
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    // 其实对是对 << 和 , 都有符号重载
+    cv::Mat mat = (Mat_<int>(3, 3) << 1, 2, 3, 4, 5, 6, 7, 8, 9);
+
+    // 输出矩阵 
+    cout << "Matrix: \n" << mat << endl;
+
+    int value = mat.at<int>(1, 1);
+    cout << "Value at (1, 1): " << value << endl;
+
     return 0;
 }

@@ -62,7 +62,7 @@ int main()
     imshow("Original Image", image);
     imshow("Contours", contourImage);
     waitKey(0);
-    destroyAllWindows();
+    destroyAllWindows();    
 
     return 0;
 }

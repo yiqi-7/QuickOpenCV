@@ -5,6 +5,8 @@
             "name": "Win32",
             "includePath": [
                 "${workspaceFolder}/src",
+                "${workspaceFolder}/study",
+                "${workspaceFolder}/study/**/code",
                 "E:/opencv/Release/include"
             ],
             "compilerPath": "E:/Coding Tools/Visual Studio/2019/Community/VC/Tools/MSVC/14.29.30133/bin/Hostx64/x64/cl.exe",

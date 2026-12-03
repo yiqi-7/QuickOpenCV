@@ -16,14 +16,30 @@
 //   程序能编译运行，且 **主要功能** 的效果能在窗口里看到
 // ============================================================================
 
-#include <opencv2/opencv.hpp>
-#include <iostream>
+#include <opencv2/imgproc.hpp>
+#include <opencv2/highgui.hpp>
 
 using namespace cv;
 using namespace std;
 
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    cv::Mat image = imread("study/03-basic-modules/assets/test.jpg");
+    if (image.empty()) return -1;
+
+    // 转化为灰度图
+    cv::Mat grayImage;
+    cvtColor(image, grayImage, COLOR_BGR2GRAY); 
+
+    // 高斯滤波
+    cv::Mat gaussianImage; 
+    GaussianBlur(image, gaussianImage, Size(5, 5), 0);
+
+    imshow("Original Image", image);
+    imshow("Gaussin Image", gaussianImage);
+
+    waitKey(0);
+    destroyAllWindows();
+
     return 0;
 }

@@ -540,13 +540,22 @@ OpenCV DNN 主要提供模型导入和前向推理能力，通常不承担常规
 
 ## 9.4 运行示例
 
-`src/09_dnn_onnx.cpp` 需要用户自行准备 ONNX 模型和输入图片：
+`src/09_dnn_onnx.cpp` 需要传入 ONNX 模型和输入图片。仓库已自带可用模型：
 
-```bash
-./build/09_dnn_onnx assets/model.onnx assets/sample.jpg
+| 文件 | 说明 |
+|---|---|
+| `assets/tiny_classifier.onnx` | 73 KB 随机权重模型，仅用于跑通推理流程，输出无实际意义 |
+| `study/03-basic-modules/assets/mobilenetv2-7.onnx` | MobileNetV2，13.6 MB，真实权重，输入 224x224，输出 1000 类 ImageNet |
+
+```powershell
+# 验证推理流程（随机权重，结果无意义）
+.\build\Release\09_dnn_onnx.exe assets\tiny_classifier.onnx assets\sample.jpg
+
+# 真实分类（需要 224x224 输入 + ImageNet 归一化）
+.\build\Release\09_dnn_onnx.exe study\03-basic-modules\assets\mobilenetv2-7.onnx assets\sample.jpg
 ```
 
-课程不附带模型文件，避免模型体积、许可和输入约定不一致问题。
+模型来自 ONNX Model Zoo，遵循 Apache-2.0 许可。注意 `09_dnn_onnx.cpp` 中的预处理参数只是演示值，换成 `mobilenetv2-7.onnx` 时必须同时修改输入尺寸和归一化方式，否则推理能跑通但结果全错。带完整 top-5 输出的可运行示例见 `study/03-basic-modules/教程原文.md`。
 
 # 第十章 性能与工程注意事项
 

@@ -168,13 +168,26 @@ Windows 下可执行文件一般位于 `build/Release/`，具体取决于生成�
 
 ### DNN 示例
 
-DNN 需要学生自行准备 ONNX 模型与输入图像：
+仓库自带一个可直接使用的图像分类模型，不需要额外下载：
 
-```bash
-./build/09_dnn_onnx assets/model.onnx assets/sample.jpg
+| 文件 | 说明 |
+|---|---|
+| `assets/tiny_classifier.onnx` | 73 KB 随机权重模型，仅用于跑通流程，输出无意义 |
+| `study/03-basic-modules/assets/mobilenetv2-7.onnx` | MobileNetV2，13.6 MB，真实权重，输入 224x224，输出 1000 类 |
+| `study/03-basic-modules/assets/imagenet_classes.txt` | ImageNet 1000 个类别名称 |
+| `study/07-ml-dl/assets/mobilenetv2-7.onnx` | 同上，供 07 单元使用 |
+
+```powershell
+# 用自带的随机权重模型验证流程
+.\build\Release\09_dnn_onnx.exe assets\tiny_classifier.onnx assets\sample.jpg
+
+# 用真实模型（注意输入尺寸和归一化不同）
+.\build\Release\09_dnn_onnx.exe study\03-basic-modules\assets\mobilenetv2-7.onnx assets\sample.jpg
 ```
 
-示例中的输入尺寸和归一化参数只是演示值。必须按照模型训练/导出时的约定修改；检测模型的输出解码也依赖模型结构。
+示例中的输入尺寸和归一化参数只是演示值，必须按照模型训练/导出时的约定修改。MobileNetV2 需要 `224x224` + ImageNet 均值方差，且输出是未归一化的 logits，要自己做 softmax。检测模型的输出解码也依赖模型结构。
+
+可直接运行、带完整 top-5 输出的示例见 [study/03-basic-modules/教程原文.md](study/03-basic-modules/教程原文.md) 的 DNN 章节。
 
 ## 6. 每个示例做什么
 
@@ -212,7 +225,7 @@ DNN 需要学生自行准备 ONNX 模型与输入图像：
 3. MOG2 需要一段时间学习背景，开始阶段的前景掩码可能不稳定。
 4. 手册里的 ORB 示例使用程序生成的纹理图像，避免依赖外部图片；也可以改用 `assets/box*.png` 做真实图像匹配。
 5. PnP 示例使用合成数据用于理解接口，不等于真实相机标定流程。
-6. DNN 示例不附带模型文件。模型通常体积较大且有各自许可；请自行准备合法的 ONNX 文件。
+6. DNN 示例自带模型：`assets/tiny_classifier.onnx`（73 KB，随机权重，仅供跑通流程）和 `study/03-basic-modules/assets/mobilenetv2-7.onnx`（13.6 MB，真实权重，可得到有意义的分类结果）。
 7. 本机 OpenCV 是静态构建，示例程序不依赖 OpenCV DLL；只有读取视频文件时需要
    `opencv_videoio_ffmpeg4130_64.dll`，可从 `E:\opencv\Debug\bin` 复制到 `PATH` 或 exe 同目录。
 8. `imshow` 需要 HighGUI 窗口后端。无显示服务器的 Linux 环境可先注释显示代码，保留文件输出和控制台结果。

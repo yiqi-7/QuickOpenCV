@@ -41,7 +41,7 @@ int main()
     std::vector<cv::Point2f> points1, points2;
     for (size_t i = 0; i < matches.size(); i++) {
         points1.push_back(keypoints1[matches[i].queryIdx].pt);
-        points2.push_back(keypoints2[matches[i].queryIdx].pt);
+        points2.push_back(keypoints2[matches[i].trainIdx].pt);
     }
 
     cv::Mat mask;

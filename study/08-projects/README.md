@@ -6,6 +6,25 @@
 - 难度：★★★★☆
 - 目的：把前面 7 个模块串成能演示的完整功能，每个都可以单独作为一个小作品。
 
+## 配套素材与模型
+
+本单元 `study/08-projects/assets/` 已备好全部文件，不需要额外下载：
+
+| 文件 | 大小 | 用途 |
+|---|---|---|
+| `image.jpg` / `input.jpg` | 89 KB | 通用输入图（柠檬/橙子照片） |
+| `car.jpg` | 391 KB | 真实车辆照片（大众甲壳虫），用于车牌检测 |
+| `background.jpg` | 75 KB | 背景图 / 运动检测场景 |
+| `overlay.png` | 2.6 KB | 带透明通道，用于 AR 叠加 |
+| `video.mp4` | 239 KB | 合成视频，用于逐帧处理 |
+| `haarcascade_frontalface_default.xml` | 908 KB | 人脸检测级联模型 |
+| `haarcascade_russian_plate_number.xml` | 74 KB | 车牌检测级联模型 |
+| `coco.names` | 0.6 KB | YOLO 的 80 个 COCO 类别名 |
+| `yolov3-tiny.cfg` | 1.9 KB | YOLO 网络结构配置 |
+| `yolov3-tiny.weights` | 33.8 MB | YOLO 权重 |
+
+> YOLO 用的是 **yolov3-tiny**，不是完整 yolov3。完整版权重 236 MB，超过 GitHub 单文件 100 MB 限制，无法随仓库分发；tiny 版 33.8 MB，输出格式与完整版一致（80 类、`N×85`），解析代码通用，只是精度略低。要换完整版时只需改文件名。
+
 ## 项目清单
 
 ### 项目 1：人脸检测（最经典，素材齐全）
@@ -14,14 +33,14 @@
 - [ ] `detectMultiScale` 检测，调 `scaleFactor` / `minNeighbors` / `minSize`
 - [ ] 画出人脸框，统计人数
 
-本机的级联模型文件在：
+本单元已内置级联模型，直接用 `study/08-projects/assets/` 下的文件即可。OpenCV 安装目录里还有更多：
 
 ```text
 E:\opencv\Release\etc\haarcascades\haarcascade_frontalface_default.xml
 E:\opencv\Release\etc\haarcascades\haarcascade_eye.xml
 ```
 
-用 `assets/sample.jpg` 或摄像头实时检测都可以。
+用 `study/08-projects/assets/image.jpg` 或摄像头实时检测都可以。
 
 ### 项目 2：文档扫描仪（透视矫正）
 
@@ -29,7 +48,7 @@ E:\opencv\Release\etc\haarcascades\haarcascade_eye.xml
 - [ ] `getPerspectiveTransform` + `warpPerspective` 把文档拉正
 - [ ] 转灰度 + 自适应阈值，得到“扫描件”效果
 
-素材：`assets/sudoku.png`
+素材：`assets/sudoku.png`（在仓库根目录的 `assets/`）
 
 ### 项目 3：物体识别（模板匹配 + 特征匹配两种做法）
 
@@ -37,7 +56,7 @@ E:\opencv\Release\etc\haarcascades\haarcascade_eye.xml
 - [ ] 特征匹配版：SIFT + ratio test + `findHomography` + RANSAC
 - [ ] 在同一张场景图上对比两种方法：模板匹配对旋转/缩放鲁棒性差，特征匹配更好
 
-素材：`assets/box.png` + `assets/box_in_scene.png`
+素材：`assets/box.png` + `assets/box_in_scene.png`（在仓库根目录的 `assets/`）
 
 ### 项目 4：全景拼接
 

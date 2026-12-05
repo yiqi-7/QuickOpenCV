@@ -30,6 +30,7 @@ int main()
         return -1;
     }
 
+    // 灰度化
     Mat gray;
     cvtColor(image, gray, COLOR_BGR2GRAY);
 

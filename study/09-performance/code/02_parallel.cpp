@@ -17,13 +17,20 @@
 // ============================================================================
 
 #include <opencv2/opencv.hpp>
+#include <opencv2/core/utility.hpp>
 #include <iostream>
 
 using namespace cv;
 using namespace std;
 
+void parallelFunction(const cv::Range& range) {
+    for (int i = range.start; i < range.end; ++i) {
+        std::cout << i << std::endl; 
+    }
+}
+
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    cv::parallel_for_(cv::Range(0, 100), parallelFunction);
     return 0;
 }

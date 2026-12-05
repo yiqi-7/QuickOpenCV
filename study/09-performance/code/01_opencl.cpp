@@ -17,6 +17,7 @@
 // ============================================================================
 
 #include <opencv2/opencv.hpp>
+#include <opencv2/core/ocl.hpp>
 #include <iostream>
 
 using namespace cv;
@@ -24,6 +25,12 @@ using namespace std;
 
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    cv::ocl::setUseOpenCL(true); // 启用OpenCL加速
+    cv::UMat src, dst; 
+    cv::imread("study/09-performance/assets/image.jpg").copyTo(src);
+
+    cv::GaussianBlur(src, dst, cv::Size(5, 5), 0);
+    cv::imshow("Blurred Image", dst);
+    cv::waitKey(0);
     return 0;
 }

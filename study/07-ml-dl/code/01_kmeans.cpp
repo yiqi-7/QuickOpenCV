@@ -24,6 +24,24 @@ using namespace std;
 
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    cv::Mat data(100, 2, CV_32F); // 单通道矩阵
+    cv::randu(data, cv::Scalar(0, 0), cv::Scalar(100, 100));  // 随机数上下限
+
+    // K和迭代条件 
+    int k = 3; // 三个类别
+    cv::Mat labels, centers; // 每个类别的编号、最终的聚类中心
+    cv::kmeans(data, k, labels, 
+        cv::TermCriteria(cv::TermCriteria::EPS + cv::TermCriteria::MAX_ITER, 10, 1.0), // 迭代停止条件
+        /*
+    EPS	        根据聚类中心的移动距离判断是否停止
+    MAX_ITER	根据最大迭代次数判断是否停止
+    10	        最大迭代次数为 10
+    1.0	        聚类中心移动距离的收敛阈值
+        */
+         3, cv::KMEANS_PP_CENTERS, centers);
+
+    std::cout << "Labels: " << labels << std::endl;
+    std::cout << "Centers: " << centers << std::endl; 
+
     return 0;
 }

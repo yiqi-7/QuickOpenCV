@@ -24,6 +24,26 @@ using namespace std;
 
 int main()
 {
-    // TODO: 按教程原文完成本练习。
+    cv::Mat trainData = (cv::Mat_<float>(4, 2) << 1, 1, 
+    1, 2, 
+    2, 1, 
+    2, 2);
+    cv::Mat labels = (cv::Mat_<int>(4, 1) << 1, 1, -1, -1);
+
+    // 创建SVM模型 
+    cv::Ptr<cv::ml::SVM> svm = cv::ml::SVM::create();
+    svm->setKernel(cv::ml::SVM::LINEAR); // 使用线性核，在二维空间使用直线进行分类
+    svm->setType(cv::ml::SVM::C_SVC); // 设置分类任务
+    svm->setC(1); // 设置误分类的惩罚系数
+
+    // 训练模型  
+    svm->train(trainData, cv::ml::ROW_SAMPLE, // 矩阵的每一行代表一个样本 
+        labels);
+
+    // 预测新数据 
+    cv::Mat testData = (cv::Mat_<float>(1, 2) << 1.8, 1.5);
+    float response = svm->predict(testData);
+    std::cout << "Predicted label: " << response << std::endl; 
+
     return 0;
 }

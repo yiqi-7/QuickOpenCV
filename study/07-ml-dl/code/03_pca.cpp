@@ -23,7 +23,20 @@ using namespace cv;
 using namespace std;
 
 int main()
-{
-    // TODO: 按教程原文完成本练习。
+{   
+    // 生成数据
+    cv::Mat data = (cv::Mat_<float>(4, 2) << 
+    1, 2, 
+    2, 3, 
+    3, 4, 
+    4, 5); 
+
+    // 创建PCA对象
+    cv::PCA pca(data, cv::Mat(), cv::PCA::DATA_AS_ROW, 1);
+
+    // 投影数据 
+    cv::Mat projected = pca.project(data);
+    std::cout << "Projectred data: " << projected << std::endl;
+
     return 0;
 }

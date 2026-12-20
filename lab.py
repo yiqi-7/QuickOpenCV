@@ -389,13 +389,15 @@ def run_student(day: int, run_dir: Path, track: str = "vision") -> dict[str, Any
     info = lesson(day)
     file_name = "deploy.cpp" if day == 23 and track == "deploy" else Path(info["main_file"]).name
     source = WORK / f"d{day:02d}" / file_name
+    effective_todos = ["compareStages"] if day == 23 and track == "deploy" else info["todos"]
     payload: dict[str, Any] = {
         "day": day_text(day),
         "mode": "student",
+        "track": track,
         "status": "PENDING",
         "message": "学生练习保留 TODO。请打开 work/dNN/ 中的主文件，完成后再运行 check。",
         "main_file": f"work/d{day:02d}/{file_name}",
-        "todos": info["todos"],
+        "todos": effective_todos,
         "fixture_paths": [f"lessons/d{day:02d}/tests/fixtures/"],
     }
     if source.suffix.lower() == ".cpp":
@@ -420,7 +422,7 @@ def run_student(day: int, run_dir: Path, track: str = "vision") -> dict[str, Any
         payload["build"] = {"status": "MANUAL", "reason": "文本课程"}
     json_dump(run_dir / "student_status.json", payload)
     (run_dir / "README.md").write_text(
-        f"# {day_text(day)} 学生运行记录\n\n当前练习仍有 TODO：{', '.join(info['todos'])}。\n\n主文件：`{payload['main_file']}`\n\n本次构建状态：`{payload['build']['status']}`。构建状态不等于课程验收通过。\n",
+        f"# {day_text(day)} 学生运行记录\n\n当前练习仍有 TODO：{', '.join(effective_todos)}。\n\n主文件：`{payload['main_file']}`\n\n本次构建状态：`{payload['build']['status']}`。构建状态不等于课程验收通过。\n",
         encoding="utf-8",
     )
     return payload
@@ -553,7 +555,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         "track": args.track,
         "seed": 314,
         "config": str(WORK / f"d{day:02d}" / "params.json"),
-        "main_file": info["main_file"],
+        "main_file": f"work/d{day:02d}/{('deploy.cpp' if day == 23 and args.track == 'deploy' else Path(info['main_file']).name)}",
         "started_at": started,
         "ended_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
         "status": "SUCCESS" if args.ref else "PENDING",
@@ -598,15 +600,17 @@ def check_reference(day: int, track: str = "vision") -> tuple[bool, str]:
     return bool(result.get("ok")), str(result.get("result", result.get("checks", "")))
 
 
-def check_student(day: int) -> tuple[bool, str]:
+def check_student(day: int, track: str = "vision") -> tuple[bool, str]:
     info = lesson(day)
+    file_name = "deploy.cpp" if day == 23 and track == "deploy" else Path(info["main_file"]).name
+    todos = ["compareStages"] if day == 23 and track == "deploy" else info["todos"]
     work_dir = WORK / f"d{day:02d}"
-    main = work_dir / Path(info["main_file"]).name
+    main = work_dir / file_name
     if not main.exists():
         return False, f"缺少 {main}，先运行 python lab.py start {day:02d}"
     text = main.read_text(encoding="utf-8", errors="replace")
     if "TODO" in text or "NotImplementedError" in text:
-        return False, f"仍有 {len(info['todos'])} 个 TODO；可用 python lab.py hint {day:02d} 1"
+        return False, f"仍有 {len(todos)} 个 TODO；可用 python lab.py hint {day:02d} 1"
     return True, "主文件没有发现 TODO，请继续人工核对输出"
 
 
@@ -618,7 +622,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     manual = 0
     for day in days:
         try:
-            ok, detail = check_reference(day, track=args.track) if args.ref else check_student(day)
+            ok, detail = check_reference(day, track=args.track) if args.ref else check_student(day, track=args.track)
         except Exception as exc:
             ok, detail = False, str(exc)
         status = "PASS" if ok else "FAIL"

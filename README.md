@@ -5,6 +5,17 @@
 **`src/` 里现在是空壳文件**（只有目标、API 提示、TODO 和验收标准），代码由你自己写。
 每个示例的完整源码和逐段讲解在 `docs/动手学OpenCV_自学手册.md`，卡住时对照那一课。
 
+## 0. RailVisionLab 承接入口
+
+这个分支在 QuickOpenCV 的 C++/OpenCV 练习基座上承接钢轨 RGB-D 机器视觉学习路线。先阅读 [`RAILVISIONLAB_HANDOFF.md`](RAILVISIONLAB_HANDOFF.md)，再阅读 [`docs/机器视觉与检测_25天实战与学习仓库指南.md`](docs/机器视觉与检测_25天实战与学习仓库指南.md)。指南中的 `lab.py`、`lessons/`、`work/` 和合成数据是后续建设目标；它们尚未在本次分支初始化中伪装成已完成内容。
+
+当前承接分支：`feature/railvisionlab-learning`
+
+```powershell
+git switch feature/railvisionlab-learning
+Get-Content .\RAILVISIONLAB_HANDOFF.md
+```
+
 ## 1. 环境要求
 
 - OpenCV 4.x（建议使用包含常用主模块的完整安装版本）

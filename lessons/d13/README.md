@@ -1,5 +1,17 @@
 # D13　比较 ORB 和 SIFT，学会读匹配连线
 
+## 先看完整源码
+
+本课完整源码位于 [`solution/solution.cpp`](solution/solution.cpp)。先按本页理解问题、原理、输入和输出，再打开这个文件，从 `main` 或入口函数开始顺着调用阅读。
+
+直接运行完整源码：
+
+```powershell
+.\run_solution.ps1 -Day 13
+```
+
+结果默认写入 `runs/solutions/d13/`。`work/d13/` 是可选跟练骨架，只有你想自己重写时才打开。
+
 **课程规格来源**：[`docs/机器视觉与检测_25天实战与学习仓库指南.md#d13`](../../docs/机器视觉与检测_25天实战与学习仓库指南.md#d13)。
 
 ## 问题背景
@@ -44,7 +56,7 @@ Lowe ratio: d1 < ρ·d2；默认 ORB WTA_K=2 用 Hamming，SIFT 浮点描述子�
 
 ## 代码阅读顺序
 
-1. 先读本页的 I/O、验收边界和当前配置，再打开课程主文件 `work/d13/task.cpp`，确认数据类型、坐标系/单位和错误状态约定。
+1. 先读本页的 I/O、验收边界和当前配置，再打开课程完整源码 `solution/solution.cpp`，确认数据类型、坐标系/单位和错误状态约定。
 2. 沿调用顺序阅读：`extractFeatures`/detectAndCompute → 描述子类型与 norm → `filterKnn`/2近邻 → 画筛前后连线 → 保存统计。
 3. 对照 `lessons/d13/tests/` 中独立构造的夹具，先手算预期，再查看对应断言与失败分支。
 4. 运行自己的实现后读 `runs/demo/d13/student/<run_id>/` 的逐步产物；最后才显式比较 `lessons/d13/reference/`，不复制参考答案。

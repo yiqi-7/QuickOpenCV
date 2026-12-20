@@ -1,5 +1,17 @@
 # D18　用 15 张玩具样本学会选择阈值
 
+## 先看完整源码
+
+本课完整源码位于 [`solution/solution.py`](solution/solution.py)。先按本页理解问题、原理、输入和输出，再打开这个文件，从 `main` 或入口函数开始顺着调用阅读。
+
+直接运行完整源码：
+
+```powershell
+.\run_solution.ps1 -Day 18
+```
+
+结果默认写入 `runs/solutions/d18/`。`work/d18/` 是可选跟练骨架，只有你想自己重写时才打开。
+
 **课程规格来源**：[`docs/机器视觉与检测_25天实战与学习仓库指南.md#d18`](../../docs/机器视觉与检测_25天实战与学习仓库指南.md#d18)。
 
 ## 问题背景
@@ -44,7 +56,7 @@ NG为正类；FN rate=FN/(TP+FN)，FP rate=FP/(TN+FP)，分母为0写N/A。自�
 
 ## 代码阅读顺序
 
-1. 先读本页的 I/O、验收边界和当前配置，再打开课程主文件 `work/d18/task.py`，确认数据类型、坐标系/单位和错误状态约定。
+1. 先读本页的 I/O、验收边界和当前配置，再打开课程完整源码 `solution/solution.py`，确认数据类型、坐标系/单位和错误状态约定。
 2. 沿调用顺序阅读：四格定义 → `count_confusion` → `sweep_area` → `pick_threshold` → 两路线开发组计数与覆盖率 → 锁定 policy。
 3. 对照 `lessons/d18/tests/` 中独立构造的夹具，先手算预期，再查看对应断言与失败分支。
 4. 运行自己的实现后读 `runs/demo/d18/student/<run_id>/` 的逐步产物；最后才显式比较 `lessons/d18/reference/`，不复制参考答案。

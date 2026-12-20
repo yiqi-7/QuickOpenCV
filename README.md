@@ -2,7 +2,7 @@
 
 本仓库在 QuickOpenCV 的 C++/OpenCV 示例基座上，提供 25 天钢轨 RGB-D 视觉与检测课程。原有 `src/` 示例仍与 `docs/OpenCV_Cpp_Quickstart_Guide.md` 配套；新的课程统一使用根目录 `lab.py` 入口。
 
-建议先打开 [`START_HERE.md`](START_HERE.md)。本仓库现在支持两种方式：直接运行 `solutions/` 下的完整课程示例，或进入 `work/dNN/` 自己跟练。你可以只阅读讲义、运行完整示例并查看结果，不需要手动编辑 TODO；跟练模式仍保留给想自己实现的学习者。
+建议先打开 [`START_HERE.md`](START_HERE.md)。每课都按 QuickOpenCV 的方式组织：先读 `lessons/dNN/README.md`，再打开同目录 `solution/solution.cpp` 或 `solution/solution.py` 阅读完整源码，最后用 `run_solution.ps1 -Day NN` 编译运行并查看结果。`work/dNN/` 仍保留为可选跟练区；你不需要先操作 `lab.py` 或手动编辑 TODO。
 
 **`src/` 里现在是空壳文件**（只有目标、API 提示、TODO 和验收标准），代码由你自己写。
 每个示例的完整源码和逐段讲解在 `docs/动手学OpenCV_自学手册.md`，卡住时对照那一课。

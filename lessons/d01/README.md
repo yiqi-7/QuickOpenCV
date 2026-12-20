@@ -42,9 +42,19 @@
 
 跑 `python lab.py check 01`。手算输入数与结果行数，打开表现最差的一张图，在笔记中圈出问题源头。初步掩膜仅供预览，尚未判定的好图记 `PENDING`。
 
+## 先看完整源码
+
+本课完整源码位于 [`solution/solution.cpp`](solution/solution.cpp)。先按本页理解输入、输出和错误状态，再打开这个文件，从 `main` 开始顺着函数调用阅读。直接运行：
+
+```powershell
+.\\run_solution.ps1 -Day 1
+```
+
+结果写入 `runs/solutions/d01/`。`work/d01/task.cpp` 是可选跟练骨架，只有你想自己重写时才打开。
+
 ## 代码阅读顺序
 
-1. 先读本页的 I/O、验收边界和当前配置，再打开课程主文件 `work/d01/task.cpp`，确认数据类型、坐标系/单位和错误状态约定。
+1. 先读本页的 I/O、验收边界和当前配置，再打开课程完整源码 `solution/solution.cpp`，确认数据类型、坐标系/单位和错误状态约定。
 2. 沿调用顺序阅读：`main` → 配置与清单解析 → `loadFrame` → ROI / 灰度 / 阈值 → `makePreview` → `runBatch` → CSV 与图像写出；最后看 tests 的坏图夹具。
 3. 对照 `lessons/d01/tests/` 中独立构造的夹具，先手算预期，再查看对应断言与失败分支。
 4. 运行自己的实现后读 `runs/demo/d01/student/<run_id>/` 的逐步产物；最后才显式比较 `lessons/d01/reference/`，不复制参考答案。

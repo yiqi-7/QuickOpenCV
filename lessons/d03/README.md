@@ -1,5 +1,17 @@
 # D03　比较全局阈值与黑帽变换
 
+## 先看完整源码
+
+本课完整源码位于 [`solution/solution.cpp`](solution/solution.cpp)。先按本页理解问题、原理、输入和输出，再打开这个文件，从 `main` 或入口函数开始顺着调用阅读。
+
+直接运行完整源码：
+
+```powershell
+.\run_solution.ps1 -Day 3
+```
+
+结果默认写入 `runs/solutions/d03/`。`work/d03/` 是可选跟练骨架，只有你想自己重写时才打开。
+
 **课程规格来源**：[`docs/机器视觉与检测_25天实战与学习仓库指南.md#d03`](../../docs/机器视觉与检测_25天实战与学习仓库指南.md#d03)。
 
 ## 问题背景
@@ -44,7 +56,7 @@
 
 ## 代码阅读顺序
 
-1. 先读本页的 I/O、验收边界和当前配置，再打开课程主文件 `work/d03/task.cpp`，确认数据类型、坐标系/单位和错误状态约定。
+1. 先读本页的 I/O、验收边界和当前配置，再打开课程完整源码 `solution/solution.cpp`，确认数据类型、坐标系/单位和错误状态约定。
 2. 沿调用顺序阅读：读取灰度 ROI → `segmentDark` → 闭运算实现与 `morphologyEx(MORPH_BLACKHAT)` → `blackhatResponse` → 响应阈值 → 导出 sweep。
 3. 对照 `lessons/d03/tests/` 中独立构造的夹具，先手算预期，再查看对应断言与失败分支。
 4. 运行自己的实现后读 `runs/demo/d03/student/<run_id>/` 的逐步产物；最后才显式比较 `lessons/d03/reference/`，不复制参考答案。

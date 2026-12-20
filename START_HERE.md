@@ -2,7 +2,7 @@
 
 这个仓库提供两种模式：
 
-- **直接运行模式**：打开讲义，执行一键脚本，直接看到完整代码和结果；不需要手动编辑 TODO。
+- **源码阅读模式**：先打开每课讲义，再打开同目录 `solution/solution.cpp` 或 `solution/solution.py` 阅读完整源码，最后点击运行；不需要手动编辑 TODO。
 - **跟练模式**：打开 `work/dNN/` 中的 starter，自己逐步实现函数，再运行检查。
 
 你当前要求的是直接运行模式。
@@ -22,9 +22,9 @@
 
 每一课按这个顺序看和运行：
 
-1. 打开 `lessons/dNN/README.md`，先读问题、原理、公式和输出解释。
-2. 打开 `solutions/dNN/` 下的完整代码，按 README 中的代码阅读顺序看函数。
-3. 运行该课的一键任务，查看 `runs/solutions/dNN/` 下的 CSV、PNG、JSON 和 Markdown。
+1. 1. 打开 `lessons/dNN/README.md`，先读问题、原理、公式和输出解释。
+2. 打开 `lessons/dNN/solution/` 下的完整源码（C++ 课是 `solution.cpp`，Python 课是 `solution.py`），按 README 中的代码阅读顺序看函数。
+3. 在 VSCode 任务面板选择“运行当前课完整源码”，或运行 `run_solution.ps1 -Day NN`，查看 `runs/solutions/dNN/` 或课程 README 指定的结果文件。
 4. 回到 README 的“结果解读”和“常见错误”，用输出验证理解。
 5. 想自己写时，再运行 `python lab.py start NN`，进入 `work/dNN/` 跟练模式。
 

@@ -1,5 +1,17 @@
 # D10　求手眼矩阵，再故意破坏配对
 
+## 先看完整源码
+
+本课完整源码位于 [`solution/solution.cpp`](solution/solution.cpp)。先按本页理解问题、原理、输入和输出，再打开这个文件，从 `main` 或入口函数开始顺着调用阅读。
+
+直接运行完整源码：
+
+```powershell
+.\run_solution.ps1 -Day 10
+```
+
+结果默认写入 `runs/solutions/d10/`。`work/d10/` 是可选跟练骨架，只有你想自己重写时才打开。
+
 **课程规格来源**：[`docs/机器视觉与检测_25天实战与学习仓库指南.md#d10`](../../docs/机器视觉与检测_25天实战与学习仓库指南.md#d10)。
 
 ## 问题背景
@@ -44,7 +56,7 @@ G_i·X·C_i=B；OpenCV 输入方向为 gripper2base 与 target2cam，返回 cam2
 
 ## 代码阅读顺序
 
-1. 先读本页的 I/O、验收边界和当前配置，再打开课程主文件 `work/d10/task.cpp`，确认数据类型、坐标系/单位和错误状态约定。
+1. 先读本页的 I/O、验收边界和当前配置，再打开课程完整源码 `solution/solution.cpp`，确认数据类型、坐标系/单位和错误状态约定。
 2. 沿调用顺序阅读：按 ID 校验 → `solveEyeInHand`/calibrateHandEye → `poseError` → 验证 B_i=G_iX_estC_i → 再看错配与退化。
 3. 对照 `lessons/d10/tests/` 中独立构造的夹具，先手算预期，再查看对应断言与失败分支。
 4. 运行自己的实现后读 `runs/demo/d10/student/<run_id>/` 的逐步产物；最后才显式比较 `lessons/d10/reference/`，不复制参考答案。

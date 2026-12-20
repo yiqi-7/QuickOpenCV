@@ -51,6 +51,21 @@
             }
         },
         {
+            "label": "RailVisionLab: 运行当前课完整源码",
+            "type": "shell",
+            "command": "${workspaceFolder}\\run_solution.ps1",
+            "args": ["-Day", "${input:lessonDay}"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
             "label": "RailVisionLab: 运行指定课程",
             "type": "shell",
             "command": "${workspaceFolder}\\run_course.ps1",

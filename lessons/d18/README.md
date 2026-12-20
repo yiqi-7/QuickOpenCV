@@ -1,18 +1,18 @@
 # D18　用 15 张玩具样本学会选择阈值
 
-## 先看完整源码
+## 自己打开代码并编写
 
-本课完整源码位于 [`solution/solution.py`](solution/solution.py)。先按本页理解问题、原理、输入和输出，再打开这个文件，从 `main` 或入口函数开始顺着调用阅读。
+本课不是选择器式学习。先读完本页，再在 VSCode 文件树中打开学生代码：`work/d18/task.py`。按照本页“代码阅读顺序”自己补齐函数、保存并观察编译器提示。
 
-直接运行完整源码：
+Python 课完成一轮修改后，在仓库根目录运行：
 
 ```powershell
-.\run_solution.ps1 -Day 18
+py -3 work/d18/task.py
 ```
 
-结果默认写入 `runs/solutions/d18/`。`work/d18/` 是可选跟练骨架，只有你想自己重写时才打开。
+输出路径和要观察的文件写在本页“结果文件路径”。每次修改一个小点，运行一次，再把预测、实际和差异记入 `work/d18/notes.md`。
 
-**课程规格来源**：[`docs/机器视觉与检测_25天实战与学习仓库指南.md#d18`](../../docs/机器视觉与检测_25天实战与学习仓库指南.md#d18)。
+完成自己的版本后，再打开参考源码 [`solution/solution.py`](solution/solution.py) 对照。参考源码用于复盘，不是开始学习时要先看的文件。
 
 ## 问题背景
 
@@ -56,7 +56,7 @@ NG为正类；FN rate=FN/(TP+FN)，FP rate=FP/(TN+FP)，分母为0写N/A。自�
 
 ## 代码阅读顺序
 
-1. 先读本页的 I/O、验收边界和当前配置，再打开课程完整源码 `solution/solution.py`，确认数据类型、坐标系/单位和错误状态约定。
+1. 先读本页的 I/O、验收边界和当前配置，再打开学生代码 `work/solution.py`，确认数据类型、坐标系/单位和错误状态约定。
 2. 沿调用顺序阅读：四格定义 → `count_confusion` → `sweep_area` → `pick_threshold` → 两路线开发组计数与覆盖率 → 锁定 policy。
 3. 对照 `lessons/d18/tests/` 中独立构造的夹具，先手算预期，再查看对应断言与失败分支。
 4. 运行自己的实现后读 `runs/demo/d18/student/<run_id>/` 的逐步产物；最后才显式比较 `lessons/d18/reference/`，不复制参考答案。

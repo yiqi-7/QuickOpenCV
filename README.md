@@ -2,7 +2,7 @@
 
 本仓库在 QuickOpenCV 的 C++/OpenCV 示例基座上，提供 25 天钢轨 RGB-D 视觉与检测课程。原有 `src/` 示例仍与 `docs/OpenCV_Cpp_Quickstart_Guide.md` 配套；新的课程统一使用根目录 `lab.py` 入口。
 
-建议先打开 [`START_HERE.md`](START_HERE.md)。每课都按 QuickOpenCV 的方式组织：先读 `lessons/dNN/README.md`，再打开同目录 `solution/solution.cpp` 或 `solution/solution.py` 阅读完整源码，最后用 `run_solution.ps1 -Day NN` 编译运行并查看结果。`work/dNN/` 仍保留为可选跟练区；你不需要先操作 `lab.py` 或手动编辑 TODO。
+建议先打开 [`START_HERE.md`](START_HERE.md)。每课都按 QuickOpenCV 的自主方式组织：先读 `lessons/dNN/README.md`，再打开 `work/dNN/task.cpp` 或 `work/dNN/task.py` 自己编写，最后用 `build.ps1 -Lesson NN -LessonRun`（C++）或 Python 直接运行查看结果。`lessons/dNN/solution/` 只作为完成后的参考，不是默认入口。
 
 **`src/` 里现在是空壳文件**（只有目标、API 提示、TODO 和验收标准），代码由你自己写。
 每个示例的完整源码和逐段讲解在 `docs/动手学OpenCV_自学手册.md`，卡住时对照那一课。
@@ -13,14 +13,21 @@
 
 当前承接分支：`feature/railvisionlab-learning`
 
-```powershell
-git switch feature/railvisionlab-learning
-python lab.py doctor
-python lab.py prepare
-python lab.py start 01
-python lab.py run 01 --ref --all-dev
-python lab.py check 01 --ref
+自主学习从文件树开始：
+
+```text
+lessons/d01/README.md
+work/d01/task.cpp
+work/d01/notes.md
 ```
+
+C++ 课完成修改后运行：
+
+```powershell
+.\build.ps1 -Lesson 1 -LessonRun
+```
+
+Python 课直接运行对应的 `work/dNN/task.py`。完成后再打开 `lessons/dNN/solution/` 对照参考源码。
 
 每个阶段使用 `python lab.py stage create N`、`stage commit N` 和 `stage push N` 记录并上传，详细流程见 [`STAGE_WORKFLOW.md`](STAGE_WORKFLOW.md)。
 

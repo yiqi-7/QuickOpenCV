@@ -51,10 +51,10 @@
             }
         },
         {
-            "label": "RailVisionLab: 运行当前课完整源码",
+            "label": "RailVisionLab: 编译当前课学生代码",
             "type": "shell",
-            "command": "${workspaceFolder}\\run_solution.ps1",
-            "args": ["-Day", "${input:lessonDay}"],
+            "command": "${workspaceFolder}\\build.ps1",
+            "args": ["-Lesson", "${input:lessonDay}", "-LessonRun"],
             "options": {
                 "cwd": "${workspaceFolder}"
             },

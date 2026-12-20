@@ -29,6 +29,9 @@ param(
     [switch]$SkipConfigure,
     [switch]$List,
 
+    [int]$Lesson = 0,
+    [switch]$LessonRun,
+
     # Everything after the target name is forwarded to the program being run.
     [Parameter(ValueFromRemainingArguments = $true)]
     [string[]]$ProgramArgs = @()
@@ -40,6 +43,12 @@ $Root      = $PSScriptRoot
 $BuildDir  = Join-Path $Root 'build'
 $OpenCvDir = 'E:/opencv/cmake/opencv4'
 $Generator = 'Visual Studio 16 2019'
+
+if ($Lesson -gt 0) {
+    $lessonScript = Join-Path $Root 'build_lesson.ps1'
+    & $lessonScript -Day $Lesson -Config $Config -Run:$LessonRun -ProgramArgs $ProgramArgs
+    exit $LASTEXITCODE
+}
 
 function Find-CMake {
     $cmd = Get-Command cmake -ErrorAction SilentlyContinue

@@ -632,7 +632,15 @@ def cmd_check(args: argparse.Namespace) -> int:
 
 
 def git_run(arguments: list[str], check: bool = False) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(["git", *arguments], cwd=str(ROOT), text=True, capture_output=True, check=check)
+    return subprocess.run(
+        ["git", *arguments],
+        cwd=str(ROOT),
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        capture_output=True,
+        check=check,
+    )
 
 
 def stage_for(number: int) -> tuple[str, str]:

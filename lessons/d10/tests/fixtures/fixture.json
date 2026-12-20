@@ -1,0 +1,5 @@
+{
+  "day": "D10",
+  "acceptance": "正确教学数据接近真值；错配/退化有诊断",
+  "independent": true
+}

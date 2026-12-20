@@ -1,0 +1,31 @@
+id: D09
+title: "自己造一套有真值的眼在手上数据"
+language: "Python 3"
+main_file: "work/d09/task.py"
+todo:
+  - "make_transform"
+  - "inverse_se3"
+  - "simulate_pairs"
+prerequisites:
+  - 基础环境
+  - 本课固定 fixture，可独立生成
+conceptual_context: "上游课程只作概念衔接，不是启动依赖"
+independent_start: true
+commands:
+  - "python lab.py start 09"
+  - "python lab.py run 09"
+  - "python lab.py check 09"
+  - "python lab.py hint 09 1"
+  - "python lab.py hint 09 2"
+  - "python lab.py hint 09 3"
+  - "python lab.py run 09 --ref"
+  - "python lab.py check 09 --ref"
+acceptance: "18 组闭合关系；14 拟合/4 验证且 ID 不交叉"
+fixture_paths:
+  - "lessons/d09/tests/fixtures/"
+outputs:
+  - "runs/demo/d09/student/<run_id>/run.json"
+manual_checks:
+  - "阅读中间图和 notes.md，确认实际观察与预测分开"
+reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+upstream_integration: optional

@@ -1,0 +1,5 @@
+{
+  "day": "D24",
+  "acceptance": "从另一 cwd 可复跑；坏图不放行；结果含状态、原因和耗时",
+  "independent": true
+}

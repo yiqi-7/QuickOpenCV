@@ -1,0 +1,5 @@
+{
+  "day": "D19",
+  "acceptance": "相同 f32 字节精确一致；故意布局错误可检测；真实模型未跑写 NOT_RUN",
+  "independent": true
+}

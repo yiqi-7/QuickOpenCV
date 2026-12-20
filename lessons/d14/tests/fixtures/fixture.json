@@ -1,0 +1,5 @@
+{
+  "day": "D14",
+  "acceptance": "已知平移方向正确；点不足/共线/空 H 进入 REVIEW",
+  "independent": true
+}

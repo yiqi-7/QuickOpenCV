@@ -1,0 +1,8 @@
+{
+  "data": "demo",
+  "seed": 314,
+  "roi": [100, 40, 440, 400],
+  "image_size": [640, 480],
+  "backend": "demo_score",
+  "notes": "可重建的教学数据，不代表真实 DCPNet 或产线成绩"
+}

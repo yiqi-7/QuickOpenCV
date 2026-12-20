@@ -1,0 +1,30 @@
+id: D10
+title: "求手眼矩阵，再故意破坏配对"
+language: "C++17"
+main_file: "work/d10/task.cpp"
+todo:
+  - "solveEyeInHand"
+  - "poseError"
+prerequisites:
+  - 基础环境
+  - 本课固定 fixture，可独立生成
+conceptual_context: "上游课程只作概念衔接，不是启动依赖"
+independent_start: true
+commands:
+  - "python lab.py start 10"
+  - "python lab.py run 10"
+  - "python lab.py check 10"
+  - "python lab.py hint 10 1"
+  - "python lab.py hint 10 2"
+  - "python lab.py hint 10 3"
+  - "python lab.py run 10 --ref"
+  - "python lab.py check 10 --ref"
+acceptance: "正确教学数据接近真值；错配/退化有诊断"
+fixture_paths:
+  - "lessons/d10/tests/fixtures/"
+outputs:
+  - "runs/demo/d10/student/<run_id>/run.json"
+manual_checks:
+  - "阅读中间图和 notes.md，确认实际观察与预测分开"
+reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+upstream_integration: optional

@@ -1,0 +1,5 @@
+{
+  "day": "D23",
+  "acceptance": "三维平面残差接近 0，凹陷绝对值接近 2mm；部署错误可定位",
+  "independent": true
+}

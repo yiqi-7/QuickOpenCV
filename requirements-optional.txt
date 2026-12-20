@@ -1,0 +1,6 @@
+# Optional capabilities. Install only for the route you need.
+# ONNX teaching/deployment experiments
+onnx>=1.15
+onnxruntime>=1.17
+# D23 point-cloud export (optional)
+open3d>=0.18

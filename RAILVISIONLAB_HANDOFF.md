@@ -17,7 +17,9 @@
 
 - [`docs/机器视觉与检测_25天实战与学习仓库指南.md`](docs/机器视觉与检测_25天实战与学习仓库指南.md)
 
-课程要求后续逐步补齐 `RailVisionLab` 的教学入口、D01 至 D25 练习、合成数据、参考实现、独立测试和运行归档。当前这次承接操作只完成仓库分支、代码落点和课程资料接入，尚未声称这些课程实现已经完成。
+课程入口、D01 至 D25 的教学目录、starter/reference/hints/tests、独立参考夹具、demo 数据生成和阶段 Git 工作流已经加入本分支。当前学生练习仍按课保留 TODO；真实相机、真实 RGB-D、DCPNet 权重和工业设备结论不在已验证范围内。
+
+统一入口是 `python lab.py`，阶段分支操作见 [`STAGE_WORKFLOW.md`](STAGE_WORKFLOW.md)。
 
 ## 继续承接
 
@@ -44,6 +46,6 @@ git push -u upstream feature/railvisionlab-learning
 
 ## 已知边界
 
-- `lab.py doctor/prepare/start/check/run` 以及 D01 至 D25 的新目录结构尚未在本次操作中实现。
+- 学生练习文件仍按课保留 TODO；`check NN` 会明确报告未完成，不会自动借用参考实现。
 - 真实相机、真实 RGB-D 数据、DCPNet 权重和工业设备结论不在本分支的已验证范围内。
-- 课程中的合成数据和参考实现需要后续承接者按指南逐课实现并记录实际测试结果。
+- demo/fixture 参考检查已在本机通过，但不能当作真实模型成绩或产线指标。

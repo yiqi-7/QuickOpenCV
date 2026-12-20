@@ -1,0 +1,5 @@
+{
+  "day": "D04",
+  "acceptance": "四连通 2 块/八连通 1 块；空前景面积 0；坐标加回 ROI 偏移",
+  "independent": true
+}

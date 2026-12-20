@@ -1,0 +1,5 @@
+{
+  "day": "D05",
+  "acceptance": "相同参数两次按 ID 一致；至少保存一条失败追踪",
+  "independent": true
+}

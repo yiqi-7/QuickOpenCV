@@ -1,0 +1,5 @@
+{
+  "day": "D16",
+  "acceptance": "五类异常都有明确诊断；无独立留出集写 NO_INDEPENDENT_HOLDOUT",
+  "independent": true
+}

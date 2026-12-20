@@ -1,20 +1,28 @@
-# OpenCV C++ 快速入门：配套代码
+# RailVisionLab：机器视觉与检测学习仓库
 
-这套代码与 `docs/OpenCV_Cpp_Quickstart_Guide.md` 配套。建议先阅读文档对应章节，再编译运行同编号示例，最后按照自学手册附录 D 完成 `src/` 中的练习。
+本仓库在 QuickOpenCV 的 C++/OpenCV 示例基座上，提供 25 天钢轨 RGB-D 视觉与检测课程。原有 `src/` 示例仍与 `docs/OpenCV_Cpp_Quickstart_Guide.md` 配套；新的课程统一使用根目录 `lab.py` 入口。
+
+建议先运行 `python lab.py doctor`，再从 D01 开始。每课先读课程 README、写预测、编辑 `work/dNN/`，最后用独立参考夹具核对结果。
 
 **`src/` 里现在是空壳文件**（只有目标、API 提示、TODO 和验收标准），代码由你自己写。
 每个示例的完整源码和逐段讲解在 `docs/动手学OpenCV_自学手册.md`，卡住时对照那一课。
 
 ## 0. RailVisionLab 承接入口
 
-这个分支在 QuickOpenCV 的 C++/OpenCV 练习基座上承接钢轨 RGB-D 机器视觉学习路线。先阅读 [`RAILVISIONLAB_HANDOFF.md`](RAILVISIONLAB_HANDOFF.md)，再阅读 [`docs/机器视觉与检测_25天实战与学习仓库指南.md`](docs/机器视觉与检测_25天实战与学习仓库指南.md)。指南中的 `lab.py`、`lessons/`、`work/` 和合成数据是后续建设目标；它们尚未在本次分支初始化中伪装成已完成内容。
+这个分支在 QuickOpenCV 的 C++/OpenCV 练习基座上承接钢轨 RGB-D 机器视觉学习路线。先阅读 [`RAILVISIONLAB_HANDOFF.md`](RAILVISIONLAB_HANDOFF.md)、[`STAGE_WORKFLOW.md`](STAGE_WORKFLOW.md) 和完整课程指南 [`docs/机器视觉与检测_25天实战与学习仓库指南.md`](docs/机器视觉与检测_25天实战与学习仓库指南.md)。25 课目录、统一入口、独立参考夹具和 demo 数据生成器已经加入；学生练习仍保留 TODO，按阶段逐步完成。
 
 当前承接分支：`feature/railvisionlab-learning`
 
 ```powershell
 git switch feature/railvisionlab-learning
-Get-Content .\RAILVISIONLAB_HANDOFF.md
+python lab.py doctor
+python lab.py prepare
+python lab.py start 01
+python lab.py run 01 --ref --all-dev
+python lab.py check 01 --ref
 ```
+
+每个阶段使用 `python lab.py stage create N`、`stage commit N` 和 `stage push N` 记录并上传，详细流程见 [`STAGE_WORKFLOW.md`](STAGE_WORKFLOW.md)。
 
 ## 1. 环境要求
 

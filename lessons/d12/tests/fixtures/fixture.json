@@ -1,0 +1,5 @@
+{
+  "day": "D12",
+  "acceptance": "纯平移 ROI 恢复正确；常量或过大模板明确失败",
+  "independent": true
+}

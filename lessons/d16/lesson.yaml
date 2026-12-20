@@ -1,0 +1,31 @@
+id: D16
+title: "先审计样本，再比较两条路线"
+language: "Python 3"
+main_file: "work/d16/task.py"
+todo:
+  - "audit_manifest"
+  - "check_groups"
+  - "align_ids"
+prerequisites:
+  - 基础环境
+  - 本课固定 fixture，可独立生成
+conceptual_context: "上游课程只作概念衔接，不是启动依赖"
+independent_start: true
+commands:
+  - "python lab.py start 16"
+  - "python lab.py run 16"
+  - "python lab.py check 16"
+  - "python lab.py hint 16 1"
+  - "python lab.py hint 16 2"
+  - "python lab.py hint 16 3"
+  - "python lab.py run 16 --ref"
+  - "python lab.py check 16 --ref"
+acceptance: "五类异常都有明确诊断；无独立留出集写 NO_INDEPENDENT_HOLDOUT"
+fixture_paths:
+  - "lessons/d16/tests/fixtures/"
+outputs:
+  - "runs/demo/d16/student/<run_id>/run.json"
+manual_checks:
+  - "阅读中间图和 notes.md，确认实际观察与预测分开"
+reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+upstream_integration: optional

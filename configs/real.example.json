@@ -1,0 +1,9 @@
+{
+  "data_root": "D:/authorized/rail-data",
+  "manifest": "D:/authorized/rail-data/manifest.csv",
+  "rgb_root": "D:/authorized/rail-data/rgb",
+  "depth_root": "D:/authorized/rail-data/depth",
+  "model_path": "",
+  "backend": "replay_f32",
+  "notes": "复制为 real.local.json 后填写授权路径；real.local.json 已被 .gitignore 排除"
+}

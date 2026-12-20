@@ -1,0 +1,441 @@
+[
+  {
+    "day": 1,
+    "id": "D01",
+    "title": "从一张图到一批图",
+    "language": "C++17",
+    "main_file": "work/d01/task.cpp",
+    "todos": [
+      "loadFrame",
+      "makePreview",
+      "runBatch"
+    ],
+    "problem": "把单张图读取扩展为可追溯的批处理",
+    "principle": "imread 后先检查 empty，ROI 是共享视图，坏图要记录后继续",
+    "guess": "一张图片损坏时，直接跳过它，报表里会少掉什么？",
+    "acceptance": "21 行结果且 20 成功/1 READ_ERROR+REVIEW；坏图不影响后续；路径以清单为基准",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 2,
+    "id": "D02",
+    "title": "看清光照、噪声和滤波分别改变了什么",
+    "language": "C++17",
+    "main_file": "work/d02/task.cpp",
+    "todos": [
+      "summarizeGray",
+      "compareFilters"
+    ],
+    "problem": "比较光照、噪声和滤波对细划痕的影响",
+    "principle": "中值滤波按邻域排序，5x5 中 20 个背景值会压过 5 个细线值",
+    "guess": "对一条只有 1 像素宽的黑线做 5x5 中值滤波，线会更清楚还是消失？",
+    "acceptance": "统计和剖面可复核；5x5 toy median 为 200",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 3,
+    "id": "D03",
+    "title": "比较全局阈值与黑帽变换",
+    "language": "C++17",
+    "main_file": "work/d03/task.cpp",
+    "todos": [
+      "segmentDark",
+      "blackhatResponse"
+    ],
+    "problem": "比较全局阈值和黑帽响应",
+    "principle": "blackhat = closing - image，暗缺陷变成高响应",
+    "guess": "轨面左暗右亮时，一个灰度阈值会把哪一侧的正常背景也圈出来？",
+    "acceptance": "toy 序列中心黑帽为 70，严格大于 70 不选中",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 4,
+    "id": "D04",
+    "title": "把一片白色像素变成可追溯的判断",
+    "language": "C++17",
+    "main_file": "work/d04/task.cpp",
+    "todos": [
+      "cleanMask",
+      "measureComponents",
+      "decide"
+    ],
+    "problem": "把二值掩膜转成连通域和图像级判断",
+    "principle": "标签 0 是背景；面积阈值相等时用 >= 判 NG；错误状态优先 REVIEW",
+    "guess": "两块只在角上接触的白色区域，在四连通和八连通下分别有几个目标？",
+    "acceptance": "四连通 2 块/八连通 1 块；空前景面积 0；坐标加回 ROI 偏移",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 5,
+    "id": "D05",
+    "title": "沿着中间结果找到最早的错误",
+    "language": "C++17",
+    "main_file": "work/d05/task.cpp",
+    "todos": [
+      "runInspection",
+      "traceFailure"
+    ],
+    "problem": "串联传统检测并定位最早异常阶段",
+    "principle": "先看中间结果的尺寸、类型和状态，再判断末端结果",
+    "guess": "一张漏检图最终掩膜全黑，能直接断定分割阈值过高吗？",
+    "acceptance": "相同参数两次按 ID 一致；至少保存一条失败追踪",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 6,
+    "id": "D06",
+    "title": "准备棋盘格，建立正确的点对应关系",
+    "language": "Python 3",
+    "main_file": "work/d06/task.py",
+    "todos": [
+      "board_points",
+      "detect_corners",
+      "audit_views"
+    ],
+    "problem": "建立棋盘格物点和图像点对应",
+    "principle": "10x7 方格对应 9x6 内角点，物点按列 X、行 Y 生成",
+    "guess": "横向 10 个格子、纵向 7 个格子，OpenCV 要填的内角点数量是多少？",
+    "acceptance": "54 个内角点；20 mm 时最后一点为 (160,100,0)",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 7,
+    "id": "D07",
+    "title": "估计内参、畸变和逐图误差",
+    "language": "C++17",
+    "main_file": "work/d07/task.cpp",
+    "todos": [
+      "fitCamera",
+      "viewRmse",
+      "saveCalibration"
+    ],
+    "problem": "拟合内参并理解重投影误差",
+    "principle": "imageSize 是图像宽高，不是棋盘规格；总体 RMS 要汇总全部点",
+    "guess": "一张图的角点误差特别大，总体均方根误差一定很大吗？",
+    "acceptance": "误差向量 (3,4),(0,0) 的 RMS 为 sqrt(25/2)；camera.yml 可回读",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 8,
+    "id": "D08",
+    "title": "用预留照片求外参，验证坐标方向",
+    "language": "C++17",
+    "main_file": "work/d08/task.cpp",
+    "todos": [
+      "estimatePose",
+      "invertPose",
+      "projectAxes"
+    ],
+    "problem": "用 PnP 求位姿并验证正逆方向",
+    "principle": "solvePnP 给出板到相机的变换 p_cam=R p_board+t",
+    "guess": "solvePnP 输出的平移向量代表相机在板坐标系的位置，还是板原点在相机坐标系的位置？",
+    "acceptance": "指定 K 下投影为 (370,340)；正逆变换往返一致",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 9,
+    "id": "D09",
+    "title": "自己造一套有真值的眼在手上数据",
+    "language": "Python 3",
+    "main_file": "work/d09/task.py",
+    "todos": [
+      "make_transform",
+      "inverse_se3",
+      "simulate_pairs"
+    ],
+    "problem": "用真值生成手眼标定数据",
+    "principle": "统一列向量，T_A_B 把 B 点变到 A，C=inverse(G@X)@B",
+    "guess": "相机刚性固定在末端，标定板固定在桌面，机械臂运动时哪两个变换不变？",
+    "acceptance": "18 组闭合关系；14 拟合/4 验证且 ID 不交叉",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 10,
+    "id": "D10",
+    "title": "求手眼矩阵，再故意破坏配对",
+    "language": "C++17",
+    "main_file": "work/d10/task.cpp",
+    "todos": [
+      "solveEyeInHand",
+      "poseError"
+    ],
+    "problem": "比较正确配对、噪声和错配",
+    "principle": "calibrateHandEye 返回 cam2gripper，即 X；旋转误差要 clamp acos",
+    "guess": "图像和机械臂位姿都测得很准，但时间错了一帧，求解器一定会主动报错吗？",
+    "acceptance": "正确教学数据接近真值；错配/退化有诊断",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 11,
+    "id": "D11",
+    "title": "生成一组有正确位置答案的图",
+    "language": "Python 3",
+    "main_file": "work/d11/task.py",
+    "todos": [
+      "make_cases",
+      "transform_roi",
+      "mask_iou"
+    ],
+    "problem": "生成带几何真值的定位扰动",
+    "principle": "图像和掩膜的几何变换共享矩阵，掩膜使用最近邻",
+    "guess": "图片旋转后，仍拿原来的轴对齐矩形当真值，哪个指标先受到影响？",
+    "acceptance": "18 个案例可追溯；平移点变为 (32,24)；矩形 IoU=1/3",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 12,
+    "id": "D12",
+    "title": "做固定 ROI、边界和模板三条基线",
+    "language": "C++17",
+    "main_file": "work/d12/task.cpp",
+    "todos": [
+      "locateEdges",
+      "locateTemplate"
+    ],
+    "problem": "比较固定、边界和模板定位",
+    "principle": "模板峰是匹配窗口左上角，要扣除模板在参考图中的偏移",
+    "guess": "同一个工件只有平移时，哪种方法最简单？工件旋转后，单一模板会怎样？",
+    "acceptance": "纯平移 ROI 恢复正确；常量或过大模板明确失败",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 13,
+    "id": "D13",
+    "title": "比较 ORB 和 SIFT，学会读匹配连线",
+    "language": "C++17",
+    "main_file": "work/d13/task.cpp",
+    "todos": [
+      "extractFeatures",
+      "filterKnn"
+    ],
+    "problem": "理解描述子类型、距离和比值测试",
+    "principle": "ORB 用 Hamming，SIFT 用 L2；近邻不足和 d2=0 要安全处理",
+    "guess": "匹配越多，位姿就越可靠吗？",
+    "acceptance": "18/30 保留，24/30 拒绝；空描述子不崩溃",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 14,
+    "id": "D14",
+    "title": "用 RANSAC 验证配准，拒绝不可信位置",
+    "language": "C++17",
+    "main_file": "work/d14/task.cpp",
+    "todos": [
+      "estimateHomography",
+      "validateRoi"
+    ],
+    "problem": "用单应性和几何检查拒绝不可信定位",
+    "principle": "先确认 src 到 dst 方向，再检查内点覆盖和 ROI 合法性",
+    "guess": "四个匹配点全在一条线上，能否稳定确定整个平面的投影？",
+    "acceptance": "已知平移方向正确；点不足/共线/空 H 进入 REVIEW",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 15,
+    "id": "D15",
+    "title": "确定定位方案，准备分割模型输出",
+    "language": "C++17",
+    "main_file": "work/d15/task.cpp",
+    "todos": [
+      "chooseRoi",
+      "inspectWithRoi"
+    ],
+    "problem": "选择定位器并接入分数图",
+    "principle": "失败样本仍在分母中；分数图保留浮点和来源元数据",
+    "guess": "如果相机和钢轨位置已经非常稳定，增加特征配准会引入什么新故障？",
+    "acceptance": "坏 ROI REVIEW；DEMO_SCORE 与真实来源可区分",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 16,
+    "id": "D16",
+    "title": "先审计样本，再比较两条路线",
+    "language": "Python 3",
+    "main_file": "work/d16/task.py",
+    "todos": [
+      "audit_manifest",
+      "check_groups",
+      "align_ids"
+    ],
+    "problem": "审计清单、分组和 RGB-D 配对",
+    "principle": "按 ID join，不依赖两个目录排序；重复、漏配、跨组和 UNKNOWN 都要报告",
+    "guess": "两张相邻帧分别进入调参组和留出组，结果可能过于乐观的原因是什么？",
+    "acceptance": "五类异常都有明确诊断；无独立留出集写 NO_INDEPENDENT_HOLDOUT",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 17,
+    "id": "D17",
+    "title": "统一两条路线的图像级判定",
+    "language": "C++17",
+    "main_file": "work/d17/task.cpp",
+    "todos": [
+      "restoreScore",
+      "binarizeScore",
+      "evaluateImage"
+    ],
+    "problem": "把传统响应和模型分数映射到同一图像级判定",
+    "principle": "先恢复尺寸和激活含义，再用最大连通域规则；错误状态优先",
+    "guess": "一个孤立像素置信度 0.99，是否足以整图判 NG？",
+    "acceptance": "面积 7/8、T=10 按最大块判 OK；坏状态 REVIEW",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 18,
+    "id": "D18",
+    "title": "用 15 张玩具样本学会选择阈值",
+    "language": "Python 3",
+    "main_file": "work/d18/task.py",
+    "todos": [
+      "count_confusion",
+      "sweep_area",
+      "pick_threshold"
+    ],
+    "problem": "从四格表和约束选择面积阈值",
+    "principle": "NG 是正类；漏检分母是所有真实 NG，过杀分母是所有真实 OK",
+    "guess": "面积门槛从 6 提高到 9，漏检和过杀各朝什么方向变？",
+    "acceptance": "T=2/6/9/12 表格正确；漏检上限 20% 选择 T=6",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 19,
+    "id": "D19",
+    "title": "验证 Python 与 C++ 是否算出同一个结果",
+    "language": "C++17 + Python",
+    "main_file": "work/d19/task.cpp",
+    "todos": [
+      "loadTensor",
+      "compareTensor",
+      "runOrt (optional)"
+    ],
+    "problem": "逐阶段比较张量和回放结果",
+    "principle": "先检查字节数、形状、布局和 dtype，再比较数值",
+    "guess": "Python 和 C++ 的叠加图看起来一样，能说明输入张量和模型输出完全一致吗？",
+    "acceptance": "相同 f32 字节精确一致；故意布局错误可检测；真实模型未跑写 NOT_RUN",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 20,
+    "id": "D20",
+    "title": "锁定方案后复测，写清计时范围",
+    "language": "Python 3",
+    "main_file": "work/d20/task.py",
+    "todos": [
+      "validate_lock",
+      "summarize_latency",
+      "make_report"
+    ],
+    "problem": "锁定配置并统计延迟边界",
+    "principle": "P95 使用最近秩；预热不计入准确性样本；阶段 P95 不相加",
+    "guess": "只测模型的一部分得到的 FPS，能否直接用来推算整套设备每秒检查多少件？",
+    "acceptance": "1..10 ms 的最近秩 P95 为 10；空数组为 N/A",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 21,
+    "id": "D21",
+    "title": "画出触发、曝光、传输与收帧的时间线",
+    "language": "Python 3",
+    "main_file": "work/d21/task.py",
+    "todos": [
+      "make_events",
+      "compare_clocks"
+    ],
+    "problem": "区分曝光时间与到达时间",
+    "principle": "网络延迟可以改变到达差但不改变曝光差；不同 clock_id 不能直接相减",
+    "guess": "两张图在主机上恰好同时收到，它们是否一定同时曝光？",
+    "acceptance": "两种相反案例可构造；异时基明确标记",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 22,
+    "id": "D22",
+    "title": "写一个不会因丢一帧而连续错配的程序",
+    "language": "C++17",
+    "main_file": "work/d22/task.cpp",
+    "todos": [
+      "pushFrame",
+      "matchPending",
+      "flushExpired"
+    ],
+    "problem": "在丢帧、乱序和超时下保持一对一配对",
+    "principle": "共同 trigger_id 优先；否则在有限窗口找最近且未使用的帧",
+    "guess": "A 路 4 张、B 路 3 张，按到达顺序两两取出，哪一对最先出错？",
+    "acceptance": "配成 (0,1),(40,41),(120,121)，A80 未配对，P95=1ms",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 23,
+    "id": "D23",
+    "title": "选一个方向深入，三维测量或部署排错",
+    "language": "Python 3 / C++17",
+    "main_file": "work/d23/task.py",
+    "todos": [
+      "backproject",
+      "plane_residual"
+    ],
+    "problem": "默认练三维反投影，也可切换部署排错",
+    "principle": "深度单位、Z 定义、平面法向和阶段容差必须写入记录",
+    "guess": "16 位深度图为什么不天然等于毫米深度？",
+    "acceptance": "三维平面残差接近 0，凹陷绝对值接近 2mm；部署错误可定位",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 24,
+    "id": "D24",
+    "title": "完成一次可以复现的两分钟演示",
+    "language": "C++17",
+    "main_file": "work/d24/task.cpp",
+    "todos": [
+      "inspectOne",
+      "dispatchResult"
+    ],
+    "problem": "把读图、定位、判定和日志串成演示",
+    "principle": "任何坏图或定位失败都不能显示绿色 OK；每条结果可追溯",
+    "guess": "如果只拿到仓库，最先会卡在数据路径、编译、依赖还是模型权重？",
+    "acceptance": "从另一 cwd 可复跑；坏图不放行；结果含状态、原因和耗时",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  },
+  {
+    "day": 25,
+    "id": "D25",
+    "title": "用实验证据回答三个面试问题",
+    "language": "Markdown",
+    "main_file": "work/d25/task.md",
+    "todos": [
+      "填写证据表",
+      "完成限时口述",
+      "写项目讲述与局限"
+    ],
+    "problem": "用证据讲清标定、指标和同步",
+    "principle": "把实测、模拟、回放和未验证分开；口述质量保持 MANUAL",
+    "guess": "项目中你亲自实现、使用仓库提供、仅设计但未验证的部分各有哪些？",
+    "acceptance": "结构和证据路径可检查；未验证数字标 NOT_RUN；口述不自动满分",
+    "independent_start": true,
+    "reference_boundary": "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+  }
+]

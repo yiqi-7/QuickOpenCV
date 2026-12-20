@@ -1,0 +1,5 @@
+{
+  "day": "D22",
+  "acceptance": "配成 (0,1),(40,41),(120,121)，A80 未配对，P95=1ms",
+  "independent": true
+}

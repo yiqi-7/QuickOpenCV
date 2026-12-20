@@ -1,0 +1,5 @@
+{
+  "day": "D01",
+  "acceptance": "21 行结果且 20 成功/1 READ_ERROR+REVIEW；坏图不影响后续；路径以清单为基准",
+  "independent": true
+}

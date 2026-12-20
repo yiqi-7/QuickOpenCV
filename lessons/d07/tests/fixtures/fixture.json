@@ -1,0 +1,5 @@
+{
+  "day": "D07",
+  "acceptance": "误差向量 (3,4),(0,0) 的 RMS 为 sqrt(25/2)；camera.yml 可回读",
+  "independent": true
+}

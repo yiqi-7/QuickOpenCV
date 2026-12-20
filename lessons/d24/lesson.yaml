@@ -1,0 +1,30 @@
+id: D24
+title: "完成一次可以复现的两分钟演示"
+language: "C++17"
+main_file: "work/d24/task.cpp"
+todo:
+  - "inspectOne"
+  - "dispatchResult"
+prerequisites:
+  - 基础环境
+  - 本课固定 fixture，可独立生成
+conceptual_context: "上游课程只作概念衔接，不是启动依赖"
+independent_start: true
+commands:
+  - "python lab.py start 24"
+  - "python lab.py run 24"
+  - "python lab.py check 24"
+  - "python lab.py hint 24 1"
+  - "python lab.py hint 24 2"
+  - "python lab.py hint 24 3"
+  - "python lab.py run 24 --ref"
+  - "python lab.py check 24 --ref"
+acceptance: "从另一 cwd 可复跑；坏图不放行；结果含状态、原因和耗时"
+fixture_paths:
+  - "lessons/d24/tests/fixtures/"
+outputs:
+  - "runs/demo/d24/student/<run_id>/run.json"
+manual_checks:
+  - "阅读中间图和 notes.md，确认实际观察与预测分开"
+reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+upstream_integration: optional

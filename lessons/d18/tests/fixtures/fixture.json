@@ -1,0 +1,5 @@
+{
+  "day": "D18",
+  "acceptance": "T=2/6/9/12 表格正确；漏检上限 20% 选择 T=6",
+  "independent": true
+}

@@ -1,0 +1,5 @@
+{
+  "day": "D20",
+  "acceptance": "1..10 ms 的最近秩 P95 为 10；空数组为 N/A",
+  "independent": true
+}

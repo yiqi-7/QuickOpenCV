@@ -1,0 +1,31 @@
+id: D22
+title: "写一个不会因丢一帧而连续错配的程序"
+language: "C++17"
+main_file: "work/d22/task.cpp"
+todo:
+  - "pushFrame"
+  - "matchPending"
+  - "flushExpired"
+prerequisites:
+  - 基础环境
+  - 本课固定 fixture，可独立生成
+conceptual_context: "上游课程只作概念衔接，不是启动依赖"
+independent_start: true
+commands:
+  - "python lab.py start 22"
+  - "python lab.py run 22"
+  - "python lab.py check 22"
+  - "python lab.py hint 22 1"
+  - "python lab.py hint 22 2"
+  - "python lab.py hint 22 3"
+  - "python lab.py run 22 --ref"
+  - "python lab.py check 22 --ref"
+acceptance: "配成 (0,1),(40,41),(120,121)，A80 未配对，P95=1ms"
+fixture_paths:
+  - "lessons/d22/tests/fixtures/"
+outputs:
+  - "runs/demo/d22/student/<run_id>/run.json"
+manual_checks:
+  - "阅读中间图和 notes.md，确认实际观察与预测分开"
+reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
+upstream_integration: optional

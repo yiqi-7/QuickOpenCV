@@ -1,0 +1,4 @@
+# RailVisionLab core: Python-only demo generation and independent fixtures.
+# Tested locally with Python 3.10.9, NumPy 2.2.6 and OpenCV 4.10.0.
+numpy>=2.0,<3
+opencv-python>=4.8,<5

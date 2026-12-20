@@ -28,3 +28,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d24"
+  problem_background: "将读图、输入校验、ROI定位、检测、连通域、判定与日志整合成可从另一工作目录复跑的两分钟演示。"
+  core_principle_formula: "任何读图/定位/模型输入失败先进入 REVIEW；结果记录方法、ROI、面积、阈值、原因和总时延，不能以绿色 OK 表示异常。"
+  inputs: "正常、明显缺陷、细小缺陷、损坏或定位失败四个有 ID 输入；默认模拟数据在画面标 DEMO。"
+  outputs: "demo_manifest.csv、result_sheet.md、demo_log.txt；每条日志指向详细产物。"
+  learning_stages: ["00–20 分钟：从干净的构建目录执行环境检查与一条演示命令。确认所有路径来自配置。主程序串起读图、校验、定位、传统法或模型、连通域、判定和结果日志。", "20–40 分钟：准备四个演示输入，分别覆盖正常、明显缺陷、细小缺陷、损坏或定位失败。若用模拟样本，画面上保留 `DEMO` 标识。每张图都有独立 ID。", "40–60 分钟：为每条结果写出输入状态、方法、ROI、最大连通域面积、阈值、决定、原因和总耗时。演示强制失败时系统怎样进入复核。若判定与真值不符，保留该例讲原因。", "60–80 分钟：整理一页结果表。第一行写评估范围，后续填写两条路线的准确性与耗时。把手眼仿真和同步回放列为独立实验，不把它们写成已有的工厂集成能力。", "80–100 分钟：录制或现场演练 120 秒。前 20 秒讲输入和任务，接着 40 秒演示检测，30 秒解释一次错误，20 秒展示结果，最后 10 秒说明限制。", "100–120 分钟：从另一个目录重复运行，保留 `demo_manifest.csv`、`result_sheet.md` 和 `demo_log.txt`。确认没有使用私人绝对路径、未授权图片或只存在本机的缓存。"]
+  code_reading_order: "入口与配置路径 → `inspectOne` 逐阶段数据流 → `dispatchResult` 状态分支 → 四案例输入 → 运行日志和结果表。"
+  expected_observations: "坏图或定位失败进入复核；演示能复现误判而保留记录；从另一 cwd 使用仓库配置路径仍能运行。"
+  common_errors: "私人绝对路径或本机缓存；错误状态显示OK；模拟分数冒充模型；把手眼仿真/同步回放描述成真实工厂集成；缺少某阶段原因或计时边界。"
+  acceptance_explanation: "另一个人依说明可复跑默认演示；至少四类覆盖，日志/明细可核查；临时缺GPU/权重/深度时提供明确状态。"
+  extension_thinking: "移除 GPU、模型或深度图分别执行一次，写预期降级状态以及系统是否可继续输出其它诊断信息。"
+  result_files: ["runs/demo/d24/student/<run_id>/demo_manifest.csv", "runs/demo/d24/student/<run_id>/result_sheet.md", "runs/demo/d24/student/<run_id>/demo_log.txt"]

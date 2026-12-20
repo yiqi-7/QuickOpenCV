@@ -29,3 +29,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d07"
+  problem_background: "用多视角标定估计相机 K 与畸变，并区分逐图误差和全体角点误差。"
+  core_principle_formula: "K=[[fx,0,cx],[0,fy,cy],[0,0,1]]；无畸变 u=fxX/Z+cx, v=fyY/Z+cy。逐图 RMS=sqrt(Σ(||p−p̂||²)/N)。"
+  inputs: "D06 拟合视图中的同序物点/像点、真实 imageSize=(width,height)；不是棋盘 9×6；留出图用于查看。"
+  outputs: "camera.yml 含 K、D、分辨率、棋盘单位、视图 ID、选项；每图 RMS 和 undistort 对照。"
+  learning_stages: ["00–15 分钟：写出内参矩阵 `K = [[fx,0,cx],[0,fy,cy],[0,0,1]]`。用无畸变公式 `u=fx·X/Z+cx`、`v=fy·Y/Z+cy` 手算一个点。", "15–35 分钟：只加载 D06 用于拟合的视图，逐张检查点数及图像大小。传给标定函数的 `imageSize` 是图像宽高，棋盘规格 9×6 不填在这里。", "35–55 分钟：调用 `calibrateCamera`，打印 `K`、畸变参数 `D`、每张图的旋转向量和平移向量。先用默认针孔模型，写下实际返回的畸变系数个数。", "55–75 分钟：对每个视图调用 `projectPoints`。按 `sqrt(sum((u-u_hat)^2 + (v-v_hat)^2) / N)` 计算该图每个角点的 RMS 误差，单位 px。总体 RMS 用全部点的平方误差汇总后再开方。", "75–100 分钟：按误差排序，查看最差的两张图。用 `undistort` 导出前后对照，观察边缘直线和裁切。多做一次错误焦距的对照，看残差如何分布。", "100–120 分钟：用 `cv::FileStorage` 保存 `camera.yml`，含 K、D、原图分辨率、标定板单位、视图 ID 和标定选项。重新读入并投影一次，确认与保存前相符。"]
+  code_reading_order: "加载拟合 ID → `fitCamera`/calibrateCamera → `viewRmse`/projectPoints → `saveCalibration`/FileStorage → 回读并再投影。"
+  expected_observations: "逐图误差可差异很大而整体 RMS 由全部角点平方误差汇总；棋盘边缘直线校正可能伴随边缘裁切。"
+  common_errors: "imageSize 宽高写反或误用棋盘规格；混合缩放/裁剪后的图像；视角单一；重复把畸变校正两次；只报总体数而隐藏最差图。"
+  acceptance_explanation: "误差向量(3,4)和(0,0)的逐点 RMS=sqrt((25+0)/2)=3.536 px；可读回 camera.yml。该像素误差不能换算成 mm 定位精度。"
+  extension_thinking: "移除逐图误差最大的照片重新拟合，比较 K、D 与整体误差；解释何时删除异常图会掩盖真实系统问题。"
+  result_files: ["runs/demo/d07/student/<run_id>/camera.yml", "runs/demo/d07/student/<run_id>/per_view_errors.csv", "runs/demo/d07/student/<run_id>/undistort_grid.png"]

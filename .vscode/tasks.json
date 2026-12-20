@@ -1,0 +1,163 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "RailVisionLab: 环境体检",
+            "type": "shell",
+            "command": "${workspaceFolder}\\run_course.ps1",
+            "args": ["-Mode", "Doctor"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
+            "label": "RailVisionLab: 一键构建 smoke 与可用课程",
+            "type": "shell",
+            "command": "${workspaceFolder}\\run_course.ps1",
+            "args": ["-Mode", "Build"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
+            "label": "RailVisionLab: 构建 smoke",
+            "type": "shell",
+            "command": "${workspaceFolder}\\run_course.ps1",
+            "args": ["-Mode", "Smoke"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "RailVisionLab: 运行指定课程",
+            "type": "shell",
+            "command": "${workspaceFolder}\\run_course.ps1",
+            "args": ["-Mode", "Lesson", "-Day", "${input:lessonDay}"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
+            "label": "RailVisionLab: 运行完整课程示例",
+            "type": "shell",
+            "command": "${workspaceFolder}\\run_course.ps1",
+            "args": ["-Mode", "Complete", "-Day", "${input:lessonDay}"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
+            "label": "RailVisionLab: 运行完整 D01-D25",
+            "type": "shell",
+            "command": "${workspaceFolder}\\run_course.ps1",
+            "args": ["-Mode", "Complete", "-All"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
+            "label": "RailVisionLab: 运行指定课程参考版",
+            "type": "shell",
+            "command": "${workspaceFolder}\\run_course.ps1",
+            "args": ["-Mode", "Lesson", "-Day", "${input:lessonDay}", "-Reference"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
+            "label": "RailVisionLab: 全课参考检查 D01-D25",
+            "type": "shell",
+            "command": "${workspaceFolder}\\run_course.ps1",
+            "args": ["-Mode", "ReferenceAll"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
+            "label": "RailVisionLab: DNN 运行指定 ONNX",
+            "type": "shell",
+            "command": "${workspaceFolder}\\run_course.ps1",
+            "args": ["-Mode", "Dnn", "-Model", "${input:dnnModel}", "-Image", "${input:dnnImage}"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "lessonDay",
+            "type": "promptString",
+            "description": "课程编号（1-25，例如 19）",
+            "default": "19"
+        },
+        {
+            "id": "dnnModel",
+            "type": "promptString",
+            "description": "ONNX 模型路径（相对仓库根目录或绝对路径）",
+            "default": "assets/tiny_classifier.onnx"
+        },
+        {
+            "id": "dnnImage",
+            "type": "promptString",
+            "description": "输入图片路径（相对仓库根目录或绝对路径）"
+        }
+    ]
+}

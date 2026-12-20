@@ -29,3 +29,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d18"
+  problem_background: "用训练/开发样本按预先写明的漏检约束选择面积阈值，并正确报告复核、覆盖率和分母。"
+  core_principle_formula: "NG为正类；FN rate=FN/(TP+FN)，FP rate=FP/(TN+FP)，分母为0写N/A。自动判定的 REVIEW 单列，不当作正确。"
+  inputs: "NG面积[2,6,9,12,40]；OK面积[0,1,2,4,6,8,9,10,11,15]；候选 T=2/6/9/12；漏检上限20%。"
+  outputs: "sweep.csv、tradeoff.png、locked_policy.json（评估网格/后处理/定位/模型/阈值/缺失策略/清单版本）。"
+  learning_stages: ["00–20 分钟：设 NG 为正类。手画四格表。TP 为缺陷图判 NG，FN 为缺陷图判 OK，FP 为正常图判 NG，TN 为正常图判 OK。复核单列，避免把复核算成正确或漏检。", "20–40 分钟：取 5 张 NG 的最大面积 `[2,6,9,12,40]`，10 张 OK 的最大面积 `[0,1,2,4,6,8,9,10,11,15]`。对 `T=6` 手算四格，不要先看下面的答案。", "40–60 分钟：写函数扫描 `T=[2,6,9,12]`。对已知真值且自动判定成功的图，算 `漏检率=FN/(TP+FN)`、`过杀率=FP/(TN+FP)`。分母为零输出 `N/A`，记录原始计数。", "60–80 分钟：设教学上限为漏检率不高于 20%。在可行档中选过杀率最低者，平局时优先更低漏检，再优先较小阈值。无可行档返回 `NO_FEASIBLE_THRESHOLD`。一类真值缺失时不得自动推荐双指标最优阈值。", "80–100 分钟：把相同程序用于两条路线的开发组，分别选择并保存阈值。报告全输入数、自动判定数、按真实类别分的复核数和自动覆盖率。覆盖率不同时，不可只按自动判定子集的错误率排优劣。", "100–120 分钟：导出 `sweep.csv`、`tradeoff.png`、`locked_policy.json`，锁定参考网格、后处理、定位器、模型标识、阈值、缺失值策略和清单版本。保留原始计数，低样本数下不要声称达成产线要求。"]
+  code_reading_order: "四格定义 → `count_confusion` → `sweep_area` → `pick_threshold` → 两路线开发组计数与覆盖率 → 锁定 policy。"
+  expected_observations: "给定15玩具样本，T=6: TP4 FN1 FP6 TN4；漏检20%、过杀60%；阈值越高漏检通常增加、过杀下降。"
+  common_errors: "把 precision 分母当过杀分母；把 REVIEW 算进四格；空类别分母写0%；无可行阈值硬选；调完参数又查看留出继续修改；只对自动样本报错率而隐去覆盖率。"
+  acceptance_explanation: "上限20%选 T=6；上限0%选T=2；无OK时过杀率N/A；仅T=9/12且限FN≤20%返回 NO_FEASIBLE_THRESHOLD。"
+  extension_thinking: "给定 A 漏1/100并误拒45/900，B 漏3/100并误拒9/900，在FN≤1%下比较并说明样本不确定性、复核去向和上线仍需证据。"
+  result_files: ["runs/demo/d18/student/<run_id>/sweep.csv", "runs/demo/d18/student/<run_id>/tradeoff.png", "runs/demo/d18/student/<run_id>/locked_policy.json"]

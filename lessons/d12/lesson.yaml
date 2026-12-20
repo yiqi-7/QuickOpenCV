@@ -28,3 +28,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d12"
+  problem_background: "在固定位置、轨面边界、模板匹配三种复杂度之间建立可比较的 ROI 定位基线。"
+  core_principle_formula: "模板匹配峰给出匹配窗口左上角；工件位移=峰坐标−模板参考位置，随后将位移施加到 ROI。"
+  inputs: "D11参考 ROI、18个扰动目标图；Canny 边界参数；稳定、有方差的纹理模板及搜索图。"
+  outputs: "edge_fit.png、score_map.png、roi_baselines.csv（方法、IoU、失败原因、时间）。"
+  learning_stages: ["00–15 分钟：先将参考 ROI 原样放到目标图。它是最简单的基线。记下 18 个案例的定位 IoU。", "15–40 分钟：灰度化后用 `Canny` 取边。初试 50、150 两个阈值。根据轨面方向筛选长轮廓或线段，拟合左右边界。对水平轨面相应调整方向。", "40–60 分钟：检查边界间距为正、宽度在开发样本的合理范围、左右边界没有交叉。缺一侧时记录 `ROI_FAIL`，不要默默改成满图。", "60–80 分钟：截一块有独特纹理的稳定模板，记录它相对于轨面原点的偏移。用 `matchTemplate` 与 `TM_CCOEFF_NORMED` 找最大响应，检查模板方差和尺寸。近常量模板直接拒绝。", "80–100 分钟：试纯平移、旋转、遮挡。将最佳模板位置减去模板在参考图中的位置，得到位移后再移整块 ROI。屏蔽最佳峰邻域再找次峰，观察重复纹理造成的歧义。", "100–120 分钟：保存 `edge_fit.png`、`score_map.png`、`roi_baselines.csv`，列出每种方法的 IoU、失败原因和耗时。固定 ROI 的无变化耗时也按同一测量范围记录。"]
+  code_reading_order: "固定 ROI baseline → `locateEdges`/Canny与边界合法性 → `locateTemplate`/峰和次峰 → ROI 位移 → CSV。"
+  expected_observations: "模板原点(60,45)到(72,39)，参考 ROI 左上(30,20)回到(42,14)；常量/过大模板失败；重复纹理会出现竞争峰。"
+  common_errors: "峰点当成工件中心而未扣模板偏移；目标/参考方向颠倒；近常量模板归一化不稳定；缺边界却静默退化成满图；忽略次峰歧义。"
+  acceptance_explanation: "纯平移用例恢复准确；对常量模板和大于搜索图模板明确 ROI_FAIL；同一批案例记录成功率和失败，不只给成功 IoU 均值。"
+  extension_thinking: "为模板最佳峰和次峰定义歧义拒绝条件；结合相机安装稳定性解释什么时候保留最简单 fixed ROI 更合适。"
+  result_files: ["runs/demo/d12/student/<run_id>/edge_fit.png", "runs/demo/d12/student/<run_id>/score_map.png", "runs/demo/d12/student/<run_id>/roi_baselines.csv"]

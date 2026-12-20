@@ -28,3 +28,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d15"
+  problem_background: "按照扰动类型选择定位器，并把 ROI 定位结果接入检测和浮点分数图路径。"
+  core_principle_formula: "失败样本始终留在总分母中；ROI 失败必须 REVIEW；原图→模型→原图坐标映射应可追踪，分数保持浮点。"
+  inputs: "D12/D13/D14五种定位器的同一案例结果；传统流水线；独立 DEMO_SCORE 或实际 Python 模型分数及 model_io 元数据。"
+  outputs: "roi_comparison.csv、roi_policy.json、scores/<id>.f32、model_io.json；真实不可用时标 DEMO_SCORE。"
+  learning_stages: ["00–20 分钟：合并固定、边界、模板、ORB 和 SIFT 的结果。按扰动类型分别列总数、成功数、失败数、成功样本 IoU 中位数和耗时。失败不从总样本中消失。", "20–40 分钟：提前写选型规则，例如优先看复核数量，再比较有效定位精度和时间。用同一套规则选方法。保留简单固定 ROI 作为对照，写一句什么时候需要重选。", "40–60 分钟：把选中的定位器接到 D05。先验证参考图，再验证平移图。定位失败必须输出 `REVIEW`，不能继续拿空掩膜做 OK 判断。", "60–80 分钟：让检测结果回到整图坐标。若只裁了 ROI，就加偏移。若先做了配准，保存变换方向并逆映射。二值掩膜用最近邻。检查框和真实边缘是否对齐。", "80–105 分钟：运行 `python lab.py run 15`。模拟路线生成独立于标签的教学分数图。真实路线用已有权重、验证预处理与主输出，在 Python 端保存一张浮点结果、输入形状、归一化、缩放和通道顺序。", "105–120 分钟：导出 `roi_comparison.csv`、`roi_policy.json`、`scores/` 和 `model_io.json`。检查分数图是 logits 还是概率、是否已经恢复原尺寸。模型尚不可用时清楚写明 `DEMO_SCORE`。"]
+  code_reading_order: "定位汇总与规则 → `chooseRoi` → ROI 坐标回映 → `inspectWithRoi` → 分数来源/预处理元数据 → outputs。"
+  expected_observations: "按一个预设规则选型并保留固定 ROI 对照；失败纳入统计；一个像素从原图映到模型输入再回到整图同位。"
+  common_errors: "仅成功定位样本算均值；模型已有全图路径却擅自裁剪输入；展示热力图 8-bit 代替浮点分数；没区分 logits/probability、尺寸恢复与通道序。"
+  acceptance_explanation: "能够解释两个具体案例为何选该定位器；无效 ROI→REVIEW；模拟与实际分数来源显式区分；坐标变换链闭合。"
+  extension_thinking: "当 IoU 高但失败样本多、或复核率下降但时延增高时如何按安全约束决策？写出触发重选方法的可观测条件。"
+  result_files: ["runs/demo/d15/student/<run_id>/roi_comparison.csv", "runs/demo/d15/student/<run_id>/roi_policy.json", "runs/demo/d15/student/<run_id>/scores/", "runs/demo/d15/student/<run_id>/model_io.json"]

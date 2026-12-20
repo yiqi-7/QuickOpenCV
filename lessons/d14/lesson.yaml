@@ -28,3 +28,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d14"
+  problem_background: "在匹配点存在离群的情况下估计平面单应，并依据内点空间覆盖及 ROI 几何合法性拒绝不可信结果。"
+  core_principle_formula: "同一平面的齐次像点满足 λ[x′,y′,1]ᵀ=H[x,y,1]ᵀ；最少4个非退化对应点，RANSAC 阈值按像素误差解释。"
+  inputs: "8对点（6真平移、2离群）；3点不足和全共线反例；ROI四角；D11真值仅离线评分。"
+  outputs: "inliers.png、projected_roi.png、geometry.csv（内点数/比例/分布、四角、IoU和误差）。"
+  learning_stages: ["00–15 分钟：画出参考点到目标点的映射方向。只在同一近似平面内讨论单应性，明显三维起伏与视差要单独标为适用性风险。", "15–35 分钟：准备 8 对人工点，其中 6 对符合已知平移、2 对为明显离群点。另准备 3 对点和全共线点的负例。先用这些小数据排查坐标与索引。", "35–55 分钟：少于 4 对或几何退化时提前拒绝。用 `findHomography(src,dst,RANSAC,3.0,mask)` 估计 H，3.0 是本练习的像素阈值。检查 H 是否为空、非有限或异常。", "55–75 分钟：统计内点数量、比例和分布。把参考 ROI 的四个角用 `perspectiveTransform` 映射到目标图。检查自交、面积变化、越界和内点集中问题。", "75–100 分钟：区分运行时可以使用的检查与离线真值评分。运行时只看匹配质量和几何合法性。离线再用 D11 真值算 IoU、四角平均像素误差及失败率。", "100–120 分钟：保存 `inliers.png`、`projected_roi.png`、`geometry.csv`。在同一对图上换 1、3、5 px 门槛，检查哪些误匹配进入内点集合。"]
+  code_reading_order: "src→dst方向图 → `estimateHomography`/findHomography RANSAC → H合法与内点 → `validateRoi`/perspectiveTransform → 离线真值评分。"
+  expected_observations: "已知平移方向恢复；少于4点、共线或空/非有限 H 为 REVIEW；很多内点集中一角仍有风险。"
+  common_errors: "src/dst颠倒；共线点数够但几何退化；只报内点总数不看分布；把离线真值参与在线筛选；把空 ROI 当无缺陷。"
+  acceptance_explanation: "点方向、ROI 四角在目标图坐标一致；最少点不足、全共线、H空都明确复核；IoU、角点误差是离线指标，运行时不可偷看 GT。"
+  extension_thinking: "改变 RANSAC 1/3/5 px 门槛并构造离群点贴近真实映射的情况；讨论强透视和非平面起伏下单应性假设的失效。"
+  result_files: ["runs/demo/d14/student/<run_id>/inliers.png", "runs/demo/d14/student/<run_id>/projected_roi.png", "runs/demo/d14/student/<run_id>/geometry.csv"]

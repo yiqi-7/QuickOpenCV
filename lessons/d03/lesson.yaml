@@ -28,3 +28,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d03"
+  problem_background: "比较照度渐变下的全局反向阈值与黑帽响应，理解结构元素尺度和方向如何决定暗缺陷是否突出。"
+  core_principle_formula: "闭运算 close(I)=erode(dilate(I))；黑帽 BH=close(I)−I。对 BH 用普通阈值 response>T；不是再次反向阈值。"
+  inputs: "均匀光照、渐变光照、反光各一张；全局阈值 70/100/130；矩形核 5×5、15×15、9×3、3×9；响应阈值 10/20/30。"
+  outputs: "response.png、binary.png、sweep.csv；实验命名标明 blackhat/tophat、核形状和阈值。"
+  learning_stages: ["00–15 分钟：挑均匀光照、渐变光照、反光各一张图。先画出你期望留下的区域，标注暗缺陷与亮缺陷的区别。", "15–35 分钟：在 8 位灰度图上用 `THRESH_BINARY_INV` 做全局基线。试 70、100、130 三档，记录候选占 ROI 的比例。阈值是教学起点。", "35–55 分钟：自己用膨胀再腐蚀构造灰度闭运算。用 `闭运算结果 − 原图` 得到黑帽响应，和 `morphologyEx(..., MORPH_BLACKHAT, ...)` 做逐像素差分。核、锚点、边界处理保持一致。", "55–80 分钟：比较 5×5、15×15 矩形核。再把核改成 9×3 和 3×9，观察哪一个能跨过竖直划痕。保持其他条件不变。", "80–100 分钟：对黑帽响应使用普通二值阈值，例如 10、20、30。亮斑另试顶帽 `原图 − 开运算结果`。把处理方向写进输出文件名。", "100–120 分钟：导出 `response.png`、`binary.png`、`sweep.csv`。选一张黑帽改善结果的样本和一张仍然失败的样本，给出理由。若无改善，保留观察结果。"]
+  code_reading_order: "读取灰度 ROI → `segmentDark` → 闭运算实现与 `morphologyEx(MORPH_BLACKHAT)` → `blackhatResponse` → 响应阈值 → 导出 sweep。"
+  expected_observations: "局部暗线在闭运算背景中形成高响应；改变核方向可改变跨越竖线的效果；饱和反光不能由单纯黑帽保证解决。"
+  common_errors: "黑帽响应已将暗异常变亮，误用 `THRESH_BINARY_INV` 会选错；核、anchor、边界默认值不同会使手写闭运算对不上；核过小填不平缺陷，过大混入背景。"
+  acceptance_explanation: "序列 [100,100,30,100,100] 用水平 3×1 平坦核闭运算后中心为 100，BH=70；严格 `>70` 输出 0，严格 `>69` 输出 255。"
+  extension_thinking: "把核宽度/方向与候选线宽、长度做二维扫描；加入亮斑时用顶帽 `I−open(I)`，讨论单一响应图如何覆盖两种极性的异常。"
+  result_files: ["runs/demo/d03/student/<run_id>/response.png", "runs/demo/d03/student/<run_id>/binary.png", "runs/demo/d03/student/<run_id>/sweep.csv"]

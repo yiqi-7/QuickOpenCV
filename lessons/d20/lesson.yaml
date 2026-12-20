@@ -29,3 +29,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d20"
+  problem_background: "在锁定配置上复测预测指标和端到端时延，并明确计时边界、重复测量和数据划分局限。"
+  core_principle_formula: "最近秩 P95 是升序第 ceil(0.95n) 项；总时延单独测量，不把各阶段 P95 相加；吞吐=处理数/实际秒数。"
+  inputs: "D18锁定配置与清单；同一性能输入，batch=1；预热10次、正式100次；读图/预处理/定位/推理/后处理边界。"
+  outputs: "timings.csv、metrics.csv、report.md；P50/P95、吞吐、样本数/FN/FP/复核/覆盖率、实际后端。"
+  learning_stages: ["00–15 分钟：检查 D18 的配置与样本 ID，记录代码版本、软件依赖、设备、线程数、批量、精度、输入尺寸与后端。没有独立留出组时，报告第一行注明「同一验证集的探索性复算」。", "15–35 分钟：使用锁定参数做一轮预测。每个 ID 只计入一次准确性统计。两路线总数、待复核数、共同可评估数量要能对上。不要看完留出结果继续选阈值。", "35–55 分钟：定义耗时边界。分别打点测读图、预处理、定位、完整推理、后处理。用外层计时从开始读图到给出判定。另记是否含写盘。模型加载和会话初始化单列。", "55–80 分钟：用同一组性能输入做计时练习，例如预热 10 次、正式 100 次、batch=1。用单调时钟，异步执行要等待结果可用后再结束计时。性能循环不增加独立样本数。", "80–100 分钟：输出单图总时延的中位数和 P95。P95 用升序数组的第 `ceil(0.95 × n)` 项，从 1 起数。单独测总耗时，不把各阶段 P95 相加。串行吞吐用处理总数除以实际经过的秒数。", "100–120 分钟：写 `timings.csv`、`metrics.csv`、`report.md`。分别标明传统检测、真实完整模型、教学模型、分数图回放的路径。回放路线的推理时间填 N/A。完整 DCPNet 推理包含骨干，离线结果不等同于现场节拍。"]
+  code_reading_order: "`validate_lock`校验清单和环境 → 单次预测指标 → `summarize_latency` → `make_report` → 检查原始记录可追溯。"
+  expected_observations: "1..10 ms中位数5.5、最近秩P95=10；预热不计准确样本；模型加载单列；回放推理耗时N/A。"
+  common_errors: "看留出后继续选阈值；重复计时同图增加样本数；把异步提交当完成；漏掉写盘/初始化边界；把各阶段P95相加；教学/回放时间冒充完整 DCPNet。"
+  acceptance_explanation: "两表能按 ID 对账，明确本次是否独立留出；性能报告标设备、后端、批量、计时范围和含写盘/同步与否。"
+  extension_thinking: "如果仅测网络 forward，哪些 CPU/GPU传输、预处理、定位、排队和写盘成本未计入？设计一套能回答工位节拍的端到端复测。"
+  result_files: ["runs/demo/d20/student/<run_id>/timings.csv", "runs/demo/d20/student/<run_id>/metrics.csv", "runs/demo/d20/student/<run_id>/report.md"]

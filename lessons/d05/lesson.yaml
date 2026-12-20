@@ -28,3 +28,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d05"
+  problem_background: "把 D01–D04 的传统处理串成单条可重跑路径，并定位误判第一次产生的阶段。"
+  core_principle_formula: "流水线状态随阶段传递；对每个阶段核对尺寸、类型、坐标和状态。一次只改一个参数以便建立因果。"
+  inputs: "开发组清单、锁定配置副本与单变量实验配置；每类误拒/漏放/复核样本各一例（缺类时用明确标注的合成干扰）。"
+  outputs: "baseline.json、contact_sheet.png、failure_review.md（记录样本、最早异常、一次修改、结果、副作用）。"
+  learning_stages: ["00–15 分钟：锁定本周配置，写出逐图处理顺序和每一步期望的尺寸、类型。保留参数副本，另建实验配置。", "15–35 分钟：批量跑开发组，按真值与预测找出误拒、漏放和复核样本。每类选一张。某类缺失时用明确标记的合成干扰演练，不混入真实统计。", "35–60 分钟：把原图、ROI、灰度、响应、二值、清理后掩膜、叠加图排在一页。标出缺陷第一次消失或噪声第一次被放大的位置。", "60–85 分钟：只改一个参数，例如关闭开运算。先写出预期，再重跑整组。核对修复一例是否又引入其他误判。", "85–105 分钟：恢复锁定配置，连续运行两次。比较按 ID 排序后的预测、最大面积和状态，耗时与运行时间戳不参与一致性检查。", "105–120 分钟：写 `failure_review.md`。每例填「样本编号、最早异常、一次修改、结果、副作用」。保留 `baseline.json` 和 `contact_sheet.png`。"]
+  code_reading_order: "`runInspection` 调用顺序 → D01 读图/ROI → D02 灰度 → D03 响应 → D04 清理/组件/判定 → `traceFailure`；按 ID 看中间图和配置路径。"
+  expected_observations: "同一配置连续两次预测、最大面积、状态按 ID 一致；耗时和运行时间戳不要求一致；全黑掩膜不能单独证明阈值错误。"
+  common_errors: "参数修改后无变化先查加载的配置路径及缓存；不同时改多个参数；不能将合成干扰混入真实计数；中间结果需同一 ID 对齐。"
+  acceptance_explanation: "一条运行命令从输入到结果表；随机抽一行可追到参数和中间图；复盘至少找出一次失败最早阶段并写明传统法的适用条件。"
+  extension_thinking: "若只能保留一张中间图，选择灰度、响应、二值或 overlay 中的一张，列出它可以排除的两个假设，再用另一失败样例检验。"
+  result_files: ["runs/demo/d05/student/<run_id>/baseline.json", "runs/demo/d05/student/<run_id>/contact_sheet.png", "runs/demo/d05/student/<run_id>/failure_review.md"]

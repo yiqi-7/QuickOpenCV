@@ -30,3 +30,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d23"
+  problem_background: "二选一完成扩展：A从RGB-D深度测局部表面残差；B把跨后端推理的第一处差异缩小到具体张量。默认 A，`--track deploy` 为 B。"
+  core_principle_formula: "A: Z=d/scale, X=(u−cx)Z/fx, Y=(v−cy)Z/fy；平面有符号距离=(aX+bY+cZ+d0)/sqrt(a²+b²+c²)。B:逐阶段同坐标比较，锁定 CPU/FP32/batch1，每次只修一个变量。"
+  inputs: "A: 16位深度、scale/K、RGB配准、局部参考平面和+2mm凹陷；B: D19误差最大例及解码/缩放/归一化/输出张量。"
+  outputs: "A residual.png、surface.json、可选 rail.ply、结构光学习笔记；B diagnosis.md、regression.csv。"
+  learning_stages: ["00–15 分钟：确认深度是否代表相机 Z、原始尺度、无效值、内参对应的分辨率、RGB 与深度配准关系。若是相对深度、视差或伪彩色，先查设备定义，缺信息就改用合成平面。", "15–35 分钟：手算 `Z=d/scale`、`X=(u−cx)Z/fx`、`Y=(v−cy)Z/fy`。取 `d=1000, scale=1000, fx=fy=500, cx=320, cy=240`。像素 (370,240) 得 (0.1,0,1) m。", "35–55 分钟：过滤无效深度，先对 3 个像素手算，再向量化整幅图。必要时按实际缩放和裁剪修正内参。若深度已注册到 RGB 网格，选用与该网格一致的内参。", "55–80 分钟：从缺陷周边完整的局部表面拟合参考平面，排除候选缺陷。先在水平合成平面做最小二乘或 SVD 验证，再考虑离群点和曲面影响。检查法向方向约定。", "80–100 分钟：按 `(aX+bY+cZ+d0)/sqrt(a²+b²+c²)` 求有符号点面距离。插入 2 mm 的合成凹陷，观察中心与周围差异。未知尺度保留相对值，不能报告物理深度。", "100–120 分钟：输出 `residual.png`、`surface.json` 和可选 `rail.ply`。补一段结构光学习笔记，说明已知投影图案、相机观测与几何标定如何帮助恢复深度，反光与遮挡会怎样干扰。"]
+  code_reading_order: "A `backproject` → `plane_residual` →残差图与surface记录；B读取D19 stages → `compareStages` →注入/修复错误 →回归表。"
+  expected_observations: "A无噪水平面≈0，凹陷绝对残差≈2mm，法向翻转只反符号；B能定位通道/坐标/两端值的首个超容差阶段。"
+  common_errors: "A假设16bit就是mm、忽略无效深度/配准/内参尺寸、参考平面包含凹陷、把弯曲轨面当全局平面；B一次修多个变量、只看叠加图、没锁输入和后端。"
+  acceptance_explanation: "按选择路线完成独立手算且写清物理单位或NOT_RUN；A凹陷可标符号且无原点簇；B人为错误触发并修复回归。两路线数字均非产线实测。"
+  extension_thinking: "A讨论结构光图案、相机观测、反光遮挡；B选择真实需验证的颜色/深度/插值路径，写一条最小回归；未选分支写未做原因。"
+  result_files: ["runs/demo/d23/student/<run_id>/residual.png", "runs/demo/d23/student/<run_id>/surface.json", "runs/demo/d23/student/<run_id>/rail.ply (可选)", "runs/demo/d23/student/<run_id>/diagnosis.md (deploy)", "runs/demo/d23/student/<run_id>/regression.csv (deploy)"]

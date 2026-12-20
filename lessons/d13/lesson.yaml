@@ -28,3 +28,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d13"
+  problem_background: "比较二进制 ORB 与浮点 SIFT 描述子，从匹配质量而非匹配数量判断对应关系是否有区分度。"
+  core_principle_formula: "Lowe ratio: d1 < ρ·d2；默认 ORB WTA_K=2 用 Hamming，SIFT 浮点描述子用 L2。"
+  inputs: "相同图像对，ORB/SIFT 关键点与描述子；ρ=0.65/0.75/0.85；空图与近邻不足夹具。"
+  outputs: "matches.csv、matches_before.png、matches_after.png；含关键点数、描述子元信息、距离和 query/train 索引。"
+  learning_stages: ["00–20 分钟：在相同图像对上调用 `ORB::create`、`SIFT::create` 和 `detectAndCompute`。记录关键点数量、描述子行列、数据类型和特征提取时间。", "20–40 分钟：默认 ORB 用 `NORM_HAMMING`，默认浮点 SIFT 用 `NORM_L2`。使用 `BFMatcher` 做两近邻匹配。保持默认 ORB 的 `WTA_K=2`，不把二进制向量直接转浮点来凑类型。", "40–60 分钟：若某点的两个候选距离为 18 和 30，按 `d1 < 0.75 × d2` 判断。再试 24 和 30。先手算，随后用同样的数据测函数。", "60–80 分钟：处理描述子为空、有效近邻不足两个、次近邻距离为 0 等情况。拒绝没有区分度的配对。保存筛选前后连线，注意 `queryIdx` 与 `trainIdx` 的方向。", "80–100 分钟：按 0.65、0.75、0.85 扫描比值门槛。观察关键点是否集中在轨面一角、连线是否交叉、弱纹理图是否几乎无点。", "100–120 分钟：导出 `matches.csv`、`matches_before.png`、`matches_after.png`。对两种方法各留一例有效和一例不可靠的结果。找不到失败时加一张全灰图做边界测试。"]
+  code_reading_order: "`extractFeatures`/detectAndCompute → 描述子类型与 norm → `filterKnn`/2近邻 → 画筛前后连线 → 保存统计。"
+  expected_observations: "18/30 满足 d1<0.75d2；24/30不满足；空描述子为 NO_FEATURES；匹配数增多不保证几何正确。"
+  common_errors: "描述子与 norm 不匹配；近邻少于2访问越界；d2=0 无区分度；交换 queryIdx/trainIdx 会反转连线；不应把二进制向量转浮点伪造类型。"
+  acceptance_explanation: "手算 18<22.5 为保留、24<22.5 为拒绝；异常输入安全返回；图中连线能从 CSV 按索引复核。"
+  extension_thinking: "对重复纹理轨面改变 ratio 门槛，另用空间分布或 RANSAC 内点率筛选；比较少量分散对应和大量集中对应的价值。"
+  result_files: ["runs/demo/d13/student/<run_id>/matches.csv", "runs/demo/d13/student/<run_id>/matches_before.png", "runs/demo/d13/student/<run_id>/matches_after.png"]

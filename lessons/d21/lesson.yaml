@@ -28,3 +28,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d21"
+  problem_background: "区分相机曝光时刻与主机收到图像时刻，基于时间戳定义和运动速度规划同步误差预算。"
+  core_principle_formula: "空间误差 e_x≈v·Δt；0.5mm/1000mm·s⁻¹=0.0005s=0.5ms。仅同一同步时基时间戳可直接比较。"
+  inputs: "两相机事件；40ms周期共100次；各自曝光偏移、传输延迟、抖动和 clock_id；共享触发或 PTP+定时采集方案。"
+  outputs: "events.csv、timeline.png、sync_design.md（时基、单位、窗口、超时、实测需求）。"
+  learning_stages: ["00–20 分钟：为 A、B 两台相机各画一条时间线，依次标出触发沿、曝光开始、曝光结束、读出、传输、主机收帧。记录使用的是曝光开始还是中点，读设备说明确认时间戳含义。", "20–40 分钟：比较两个设计。共同硬触发把同一信号分给两台相机。兼容的网络相机可先用 PTP 对时，再配合定时采集或同步自由运行。写出两种方法各自需要的硬件或功能。", "40–55 分钟：手算允许偏差。假设物体以 1000 mm/s 匀速通过，可接受空间偏差 0.5 mm，那么仅分配给时间差的理论上限为 0.5 ms。若还存在标定或运动误差，时间预算还要缩小。", "55–80 分钟：生成 100 个事件，周期 40 ms。为 A、B 设置不同的曝光偏移与传输延迟，用种子 314 加少量抖动。每帧写相机 ID、本地帧号、共同触发号、曝光时间戳和到达时间。", "80–100 分钟：先只增加 B 的网络延迟，再只改变 B 的曝光偏移。比较两次实验的曝光差和到达差。额外模拟不同的时钟原点，检查程序是否禁止相减。", "100–120 分钟：导出 `events.csv`、`timeline.png` 和 `sync_design.md`。写明时间基准、时间戳单位、允许窗、超时策略，以及哪些量需要示波器或设备输出信号进一步验证。"]
+  code_reading_order: "设备时间戳定义 → `make_events` → 时间线阶段 → `compare_clocks` → 曝光差与到达差对照 → 设计说明。"
+  expected_observations: "只改网络延迟时曝光差不变而到达差改变；只改曝光偏移时两种曝光差改变；不同clock_id禁止直接相减。"
+  common_errors: "把主机到达时间当曝光时间；本地帧号误当共同编号；认为PTP单独规定曝光时刻；时间戳单位/参考点不明；忽略运动或触发延迟。"
+  acceptance_explanation: "两组相反例均构造成功；同触发号源头可追；理论 0.5ms 只是给时间误差的预算上限，其他误差存在时预算须更小。"
+  extension_thinking: "画出触发、曝光、读出、传输和收帧链路，列出需要示波器/设备输出脚验证的量，说明自由运行+PTP何时可用。"
+  result_files: ["runs/demo/d21/student/<run_id>/events.csv", "runs/demo/d21/student/<run_id>/timeline.png", "runs/demo/d21/student/<run_id>/sync_design.md"]

@@ -28,3 +28,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d10"
+  problem_background: "对正确同步的机器人 G 与相机 C 求固定相机到末端 X，并用留出闭合关系和错配实验揭示求解器不会自动识别时间错误。"
+  core_principle_formula: "G_i·X·C_i=B；OpenCV 输入方向为 gripper2base 与 target2cam，返回 cam2gripper=X。旋转差 θ=acos(clamp((tr(R_estR_trueᵀ)−1)/2,−1,1))。"
+  inputs: "D09 pairs_fit 14 组和独立 pairs_verify 4 组；G/C 按 ID join；注入循环错移、单轴退化或噪声对照。"
+  outputs: "handeye.yml、pose_errors.csv；方法名、拟合/验证分开，真机无 B 真值时报告固定板离散程度。"
+  learning_stages: ["00–20 分钟：用 ID 连接 G 和 C，检查重复项、缺项、单位和旋转合法性。只把 14 组拟合数据送入求解函数。输入分别对应 `gripper2base` 和 `target2cam`。", "20–40 分钟：用 `cv::calibrateHandEye` 求解，选择一种方法并在日志中写明，例如 `CALIB_HAND_EYE_PARK`。输出 `cam2gripper` 就是 X。不要将求解结果默认再取逆。", "40–60 分钟：对比 `X_est` 与 `X_true`。平移误差取两平移向量差的二范数。旋转误差令 `R_delta = R_est · R_trueᵀ`，求 `acos(clamp((trace(R_delta)−1)/2,−1,1))` 并换算成度。", "60–80 分钟：用四组正确的验证对算 `B_i = G_i · X_est · C_i`，逐一和真实 B 比较。真机若没有 B 真值，可比较固定板位姿离散程度，并另做独立测量。", "80–100 分钟：仅在拟合组内把 C 循环错移一个索引，重新求解。另做单轴退化或加噪声实验。保存失败、非有限输出或误差变大的具体表现，别把失败写成零误差。", "100–120 分钟：输出 `handeye.yml` 和 `pose_errors.csv`。任选 i、j，从两条闭合式推出 `inverse(G_j) · G_i · X = X · C_j · inverse(C_i)`，说明它怎样对应常见的 `AX=XB`。此处方程右边的相对运动与前文固定板位姿 B 用途不同。"]
+  code_reading_order: "按 ID 校验 → `solveEyeInHand`/calibrateHandEye → `poseError` → 验证 B_i=G_iX_estC_i → 再看错配与退化。"
+  expected_observations: "无噪模拟应接近 X 真值；错配可输出看似有效但误差大/闭合离散；NaN/失败不能记零误差。"
+  common_errors: "误解 OpenCV 输入方向或返回后再次求逆；旋转 acos 未 clamp；姿态单位不一致；混用拟合和验证；错配时仍沿用验证真值次序。"
+  acceptance_explanation: "无噪合成检查值：旋转误差<0.01°、平移误差<0.01 mm；仅限本夹具，不应用于真机。能从闭合式推出相对运动 AX=XB。"
+  extension_thinking: "设计真实采集的同步检查步骤与非平行运动要求；分析错一帧为什么仍能产生数值解，需用什么外部证据识别。"
+  result_files: ["runs/demo/d10/student/<run_id>/handeye.yml", "runs/demo/d10/student/<run_id>/pose_errors.csv"]

@@ -30,3 +30,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d01"
+  problem_background: "把单张预览扩成可核对的离线批处理：每个清单输入都必须在结果表留痕，坏图不能悄悄消失。"
+  core_principle_formula: "灰度近似 Y=0.114B+0.587G+0.299R；ROI 局部点 (x,y) 回原图为 (x+x0,y+y0)。`cv::Mat roi=image(rect)` 与原图共享存储，`clone()` 才是独立副本。"
+  inputs: "demo 清单中的 20 张开发图（正常、暗划痕、反光）和单独的损坏输入；轨面 ROI 配置。路径按清单文件所在目录解析。"
+  outputs: "逐图 raw.png、gray.png、mask.png、overlay.png；汇总 batch.csv，每个输入恰一行，坏图状态 READ_ERROR/REVIEW。"
+  learning_stages: ["00–15 分钟：跑 `python lab.py start 01`。打开清单，找到一张正常图、一张暗划痕图和一张有强反光的图。只看开发组，记下各自 ID。", "15–35 分钟：跟进 `main → 读取配置 → 读取清单 → loadFrame`。用 `cv::imread` 读取彩色图，先检查 `empty()`，再打印 `cols、rows、channels()、type()`。区分宽高与行列。", "35–55 分钟：用 `cv::Rect(x,y,w,h)` 从原图截取轨面。先验证宽高为正、矩形未越界。把 ROI 复制一份做实验，分别修改共享视图和 `clone()` 的副本，观察原图是否变化。", "55–80 分钟：用 `COLOR_BGR2GRAY` 转灰度，先用固定反向阈值看暗区域。把掩膜回贴到整图相应位置，只对候选像素着色。保存 `raw.png`、`gray.png`、`mask.png`、`overlay.png`。", "80–105 分钟：遍历 20 张开发图和独立的坏图。按 ID 保存文件，每条输入写一行 `batch.csv`。坏图记 `READ_ERROR` 和 `REVIEW`，继续下一条。输出写入失败也要报错。", "105–120 分钟：跑 `python lab.py check 01`。手算输入数与结果行数，打开表现最差的一张图，在笔记中圈出问题源头。初步掩膜仅供预览，尚未判定的好图记 `PENDING`。"]
+  code_reading_order: "`main` → 配置与清单解析 → `loadFrame` → ROI / 灰度 / 阈值 → `makePreview` → `runBatch` → CSV 与图像写出；最后看 tests 的坏图夹具。"
+  expected_observations: "20 次读取成功、1 次读取失败，结果 21 行；mask 先是预览候选，不能把 PENDING 当成最终 OK/NG；共享 ROI 修改会影响源图。"
+  common_errors: "不要用 `!image.data` 替代 `empty()`；检查 ROI 正宽高和边界；整图叠加必须给 ROI 掩膜加回 x0/y0；相对路径锚定清单而非当前工作目录；写图失败须报错。"
+  acceptance_explanation: "演示验收为 21 行 = 20 成功 + 1 条可追溯 READ_ERROR/REVIEW。计数覆盖每个清单项，故障样本不计准确率；从另一 cwd 解析相同路径。"
+  extension_thinking: "若坏图连续出现或输出盘写满，批处理应继续到什么边界？给状态枚举和可追溯字段，并用第二条故障记录验证。"
+  result_files: ["runs/demo/d01/student/<run_id>/batch.csv", "runs/demo/d01/student/<run_id>/<id>/raw.png", "runs/demo/d01/student/<run_id>/<id>/gray.png", "runs/demo/d01/student/<run_id>/<id>/mask.png", "runs/demo/d01/student/<run_id>/<id>/overlay.png"]

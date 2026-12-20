@@ -29,3 +29,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d19"
+  problem_background: "逐阶段核验 Python/C++ 的张量、模型输出与后处理是否一致；环境不足时仍完成浮点回放路径。"
+  core_principle_formula: "float32连续数组字节数=4×维度乘积；数值对比看 max/mean absolute diff 与 atol+rtol，格式检查通过不等于语义一致。"
+  inputs: "彩色块 BGR/RGB 探针；16-bit深度{0,1,255,256,1000}；Python保存 tensor/output；A实际模型、B教学 ONNX、C f32回放三选一。"
+  outputs: "parity.json、first_diff.csv、backend.txt，逐阶段记录名称、形状、dtype、布局、误差及 NOT_RUN。"
+  learning_stages: ["00–15 分钟：选路线，固定一对输入和一个主输出。将模型置于验证模式，关闭梯度。在 Python 端记录输入名、输出名、dtype、形状、通道顺序、均值方差、深度缩放、是否已做激活。", "15–35 分钟：用一张三通道颜色块和一张含 `0、1、255、256、1000` 的 16 位深度图做输入探针。分别检查 BGR 到 RGB、HWC 到 CHW、深度无效值处理。真实分支必须与原研究代码一致，原始单通道深度是否扩通道由实际实现决定。", "35–55 分钟：路线 A 优先固定批量 1 和已有输入尺寸，按本机 PyTorch 导出接口执行 `torch.onnx.export`。用 `onnx.checker.check_model` 检查图，再用 Python ONNX Runtime 与原模型对比。路线 B 用教学图，路线 C 将输入输出按约定保存为原始浮点数组和元数据。", "55–80 分钟：先让 C++ 直接读 Python 保存的输入张量，暂时绕开 C++ 预处理。A/B 检查图的实际输入名、数量和尺寸后创建会话并调用 `Run`。C 检查文件长度、字节序和形状，再做反序列化。", "80–100 分钟：换成 C++ 自己读图和预处理。逐层比较输入、原始输出、概率图、最终掩膜和 OK/NG。输出最大绝对差、平均绝对差、最差位置和不一致像素数量。不要只检查最后的判定。", "100–120 分钟：保存 `parity.json`、`first_diff.csv` 和 `backend.txt`。若导出卡在算子，记录版本、算子、形状和最小可复现步骤，切到 C 做完后处理，D23 再处理阻塞。"]
+  code_reading_order: "Python model_io → 预处理 → `loadTensor` → 可选 `runOrt` → `compareTensor` 输入/原输出/概率/掩膜/决定 → 最差位置。"
+  expected_observations: "同一份 float32 字节回放精确一致；跨后端以预先记录容差排查；只看相似叠加图不能证明张量一致。"
+  common_errors: "HWC/CHW混淆；BGR/RGB颠倒；深度单位或无效值不一致；重复激活；C连续行优先字节数或端序错误；真实模型未运行却写通过。"
+  acceptance_explanation: "故意布局错误被检测，首差阶段与坐标明确；回放精确相等；真实 DCPNet 未运行写 NOT_RUN，教学模型标TEACHING。"
+  extension_thinking: "当原始输出只存在微小误差但阈值附近掩膜翻转，找到阈值裕量最小的像素并设计容差和回归案例。"
+  result_files: ["runs/demo/d19/student/<run_id>/parity.json", "runs/demo/d19/student/<run_id>/first_diff.csv", "runs/demo/d19/student/<run_id>/backend.txt"]

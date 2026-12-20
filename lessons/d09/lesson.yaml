@@ -29,3 +29,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d09"
+  problem_background: "用已知 X、B 与机器人位姿 G 合成眼在手上观测 C，让求解前先验证坐标方向与代数闭合。"
+  core_principle_formula: "T_A_B 把 B 系列向量映到 A；G_i·X·C_i=B，故 C_i=inverse(G_i·X)·B。"
+  inputs: "X: Rz(12°)Ry(−8°)Rx(5°), t=(35,−15,60) mm；B=(I,(0,0,900)mm)；种子314产生18个 G。"
+  outputs: "pairs_fit.csv (14组)、pairs_verify.csv (4组)、truth.json；另存加小位姿噪声版本。"
+  learning_stages: ["00–15 分钟：从一个板上点出发，依次应用 C、X、G。写下 `G_i · X · C_i = B` 和 `C_i = inverse(G_i · X) · B`。代码中矩阵相乘用 `@`，不用数组逐元素乘法。", "15–35 分钟：实现构造和求逆。旋转先用度数便于阅读，送入三角函数前转弧度。平移统一为 mm。检查 `RᵀR≈I`、`det(R)≈1` 和齐次矩阵末行。", "35–55 分钟：设置 X 的旋转为 `Rz(12°) · Ry(−8°) · Rx(5°)`，平移为 (35,−15,60) mm。设置 B 旋转为单位阵，平移为 (0,0,900) mm。先手算 G 和 X 都是单位阵的特例。", "55–80 分钟：用种子 314 生成 18 组 G。绕三个轴分别从 −25° 到 25° 取角度，平移从 X、Y 各 ±100 mm、Z 为 200 至 350 mm 的范围取值。检查存在非平行的相对旋转轴。每一组按公式算 C。", "80–100 分钟：前 14 组用于求解，后 4 组只做验证。用双精度检查每个 `G_i · X · C_i`。结果不一致时先排查乘法顺序、度与弧度、mm 与 m。", "100–120 分钟：保存 `pairs_fit.csv`、`pairs_verify.csv` 和独立的 `truth.json`。每组按 ID 写 4×4 矩阵，统一行优先展开。真值只给验证器。再生成一份加入小量位姿噪声的数据用于观察。"]
+  code_reading_order: "坐标约定/矩阵列 → `make_transform` → `inverse_se3` → `simulate_pairs` → GXC 闭合检查 → 拟合/验证 ID 划分。"
+  expected_observations: "旋转矩阵 RᵀR≈I、det(R)≈1、齐次末行正确；18组 GXC≈B；拟合和验证 ID 不交叉。"
+  common_errors: "数组逐元素 `*` 代替矩阵乘法；乘法次序错；度未转弧度；mm/m 混用；相对旋转轴近乎平行导致信息不足；truth 误传给求解器。"
+  acceptance_explanation: "无噪声双精度下 18 组闭合关系均在预先设定容差内；这是刚体代数验证，不代表相机视场/遮挡/真实标定性能。"
+  extension_thinking: "更换随机种子和真实 X 真值重跑，检查是否硬编码；逐步增加旋转噪声并画闭合误差分布。"
+  result_files: ["runs/demo/d09/student/<run_id>/pairs_fit.csv", "runs/demo/d09/student/<run_id>/pairs_verify.csv", "runs/demo/d09/student/<run_id>/truth.json"]

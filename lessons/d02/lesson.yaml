@@ -28,3 +28,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d02"
+  problem_background: "确定细划痕消失或增强究竟发生在光照、噪声还是滤波阶段，并以固定局部窗口作公平比较。"
+  core_principle_formula: "局部暗划痕对比度 C=μ_background−μ_scratch；中值滤波输出为邻域排序中位数。5×5 邻域有 20 个 200 和 5 个 30 时，中位数为 200。"
+  inputs: "一张开发细划痕图；固定划痕/邻接背景窗口；原图、亮度×0.6、亮度×1.5、轻微模糊、椒盐噪声版本。"
+  outputs: "灰度均值/标准差/0 与 255 占比；profiles.csv；filter_grid.png；包含各滤波参数和窗口坐标的记录。"
+  learning_stages: ["00–15 分钟：固定同一张细划痕图、同一 ROI 和两个小窗口，一个盖住划痕，一个只含相邻背景。记下坐标，后续比较都用这两个窗口。", "15–35 分钟：输出均值、标准差、灰度直方图及灰度为 0 和 255 的占比。用 `背景均值 − 划痕均值` 表示暗划痕局部对比度。", "35–55 分钟：从原图分别生成亮度乘 0.6、乘 1.5、轻度高斯模糊三张图。每次从原图重算，先转浮点再夹到 0 至 255。记录过曝区域能否恢复纹理。", "55–80 分钟：把未滤波的原图、3×3 中值、5×5 中值和 3×3 高斯滤波结果放到同一对照页。加一份固定种子的椒盐噪声样本，比较去噪与保线的取舍。", "80–105 分钟：在同一行或列画穿过划痕的灰度剖面，比较最低点和背景的差值。用同一显示范围导出 `profiles.csv` 和 `filter_grid.png`。", "105–120 分钟：选一个起始策略，包括允许完全不滤波。用一张未参与选择的开发图复查，记录需要照片本身改善的情况，例如高光饱和。"]
+  code_reading_order: "`main`/图像读取 → 固定 ROI 与两个窗口 → `summarizeGray` → `compareFilters` → 剖面采样/导出；对照测试夹具的 5×5 中值。"
+  expected_observations: "同一窗口原数值下过曝纹理不可恢复；中值滤波降低椒盐点也可能抹掉窄线；剖面划痕最低点与背景差值随处理改变。"
+  common_errors: "每个增强版本都从原图生成，避免累计变换；先转浮点再限幅到 [0,255]；逐图拉伸显示会掩盖亮度差；所有剖面用同一显示范围和坐标。"
+  acceptance_explanation: "toy 邻域中 20 个背景像素压过 5 个线像素，所以中值是 200，细线被当作少数离群值抹掉；真实线宽与核大小的关系须从剖面实测，不能由玩具数直接断定。"
+  extension_thinking: "选一个未参与滤波选择的开发图，比较不同线宽、噪声强度下的对比度保持率；在哪个条件下应停止软件增强而改善成像？"
+  result_files: ["runs/demo/d02/student/<run_id>/profiles.csv", "runs/demo/d02/student/<run_id>/filter_grid.png"]

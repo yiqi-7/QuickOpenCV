@@ -709,6 +709,39 @@ def cmd_stage(args: argparse.Namespace) -> int:
     return 2
 
 
+def run_tool(script_name: str, arguments: list[str]) -> int:
+    script = TOOLS / script_name
+    if not script.exists():
+        print(f"工具尚未生成：{script}")
+        return 2
+    completed = subprocess.run(
+        [sys.executable, str(script), *arguments],
+        cwd=str(ROOT),
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    return completed.returncode
+
+
+def cmd_complete(args: argparse.Namespace) -> int:
+    if args.all:
+        command = ["--all"]
+    elif args.day is not None:
+        command = ["--day", f"{int(args.day):02d}"]
+    else:
+        print("complete 需要课号，或使用 --all")
+        return 2
+    if args.track:
+        command.extend(["--track", args.track])
+    return run_tool("full_course.py", command)
+
+
+def cmd_build(_: argparse.Namespace) -> int:
+    return run_tool("build_all.py", ["--all"])
+
+
 def cmd_status(_: argparse.Namespace) -> int:
     print_header("学习状态")
     state = read_json(STATE, {})
@@ -746,6 +779,11 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument("--ref", action="store_true", help="检查独立参考路径")
     check.add_argument("--all", action="store_true", help="检查 D01-D25")
     check.add_argument("--track", choices=("vision", "deploy"), default="vision")
+    complete = sub.add_parser("complete", help="运行完整课程示例，不修改 work/ 学生练习")
+    complete.add_argument("day", type=int, nargs="?", choices=range(1, 26))
+    complete.add_argument("--all", action="store_true", help="运行 D01-D25")
+    complete.add_argument("--track", choices=("vision", "3d", "deploy"), default="vision")
+    sub.add_parser("build", help="构建 smoke 和可用的完整课程目标")
     status = sub.add_parser("status", help="显示每课进度")
     stage = sub.add_parser("stage", help="管理五个阶段分支")
     stage.add_argument("action", choices=("list", "create", "status", "commit", "push"))
@@ -764,6 +802,8 @@ def main(argv: list[str] | None = None) -> int:
         "run": cmd_run,
         "check": cmd_check,
         "status": cmd_status,
+        "complete": cmd_complete,
+        "build": cmd_build,
         "stage": cmd_stage,
     }
     if args.command == "check" and not args.all and args.day is None:

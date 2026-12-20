@@ -29,3 +29,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d06"
+  problem_background: "建立棋盘物点与图像角点的一一对应，为内参拟合准备分布充分、顺序一致的观测。"
+  core_principle_formula: "方格数为 10×7 时内角点为 (10−1)×(7−1)=9×6=54；物点 P_rc=(c·s,r·s,0)，单位随 square_size。"
+  inputs: "board.json (cols,rows,square_size,unit,image_size)；相机图或合成棋盘图与精确投影点；拟合与预留视图。"
+  outputs: "corners.csv、views.csv、corners_grid.png；图像检测角点与精确模拟点分开保存。"
+  learning_stages: ["00–15 分钟：从 10×7 方格棋盘开始，数出 9 列、6 行内角点。把第一个内角点设为板坐标原点，选定列方向为 X、行方向为 Y，板上 Z 为 0。", "15–35 分钟：有相机时固定分辨率、焦距和变焦，拍 15 至 20 张，覆盖中心、四角、不同距离和倾角。预留几张不参与求内参。没有相机时使用仓库的合成棋盘图与精确投影点两套材料。", "35–55 分钟：填写 `board.json` 的 `cols、rows、square_size、unit、image_size`。若格长 20 mm，第 2 行第 3 列内角点按从 1 起数是 (40,20,0) mm。格长未知就填 1，单位记为 `square`。", "55–80 分钟：灰度化，用 `findChessboardCorners` 从图像找内角点，成功后用 `cornerSubPix` 精化。画上编号 0、8、9、53，逐一检查顺序。导入外部棋盘样例时重新数内角点。", "80–100 分钟：列出失败、模糊、重复、分辨率不同的图。保留失败原因，去除大量几乎相同的视角。用图像中心位置的散点分布检查覆盖范围。", "100–120 分钟：导出 `corners.csv`、`views.csv` 和 `corners_grid.png`。模拟投影点与从图片检测出来的角点分开存放，后续分别用于数学验证与图像实验。"]
+  code_reading_order: "`board.json` → `board_points` → `detect_corners`（灰度、findChessboardCorners、cornerSubPix）→ `audit_views` → 编号图和 views.csv。"
+  expected_observations: "成功视图均为 54 点且顺序一致；20 mm 时最后一点为 (160,100,0) mm；中心散点覆盖图像各区而非集中同一小块。"
+  common_errors: "把格子数误填成角点数；行列/宽高颠倒；角点编号顺序不一致；白边不足、模糊或棋盘不完整；重复近似视角降低约束。"
+  acceptance_explanation: "9×6=54，最后索引为列8/行5，物点 (8·20,5·20,0)=(160,100,0) mm；检测失败单独记录，不伪造角点补足。"
+  extension_thinking: "比较 20 张近正视轻微平移图与多方向倾斜图的角点覆盖和后续参数稳定性；设计一条不依赖重投影误差单值的采集补拍规则。"
+  result_files: ["runs/demo/d06/student/<run_id>/corners.csv", "runs/demo/d06/student/<run_id>/views.csv", "runs/demo/d06/student/<run_id>/corners_grid.png"]

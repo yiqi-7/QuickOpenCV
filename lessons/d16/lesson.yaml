@@ -29,3 +29,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d16"
+  problem_background: "在比较 RGB 传统法与 RGB-D 模型前审查样本键、来源、分组、标签、深度和真实留出隔离。"
+  core_principle_formula: "以稳定样本 ID 做 join；两路逐行排序不构成配对。相邻帧/同工件跨 split 会造成信息泄漏。"
+  inputs: "复制的 manifest，字段 id/group_id/source/split/rgb/depth/mask/true_label；原深度文件和配准信息；异常夹具。"
+  outputs: "audit.json、dev.csv、holdout.csv、exceptions.csv；共同可评估 ID 清单和缺项统计。"
+  learning_stages: ["00–20 分钟：复制一份清单用于练习，保留原数据只读。逐行检查 `id、group_id、source、split、rgb、depth、mask、true_label`。明确每行是一张图。如果多张图对应同一工件，另保留工件 ID。", "20–40 分钟：按 ID 校验配对，不要用两个排序后的文件夹直接逐项拼接。故意删除一条深度记录、重复一个 ID，确认工具能列出准确的问题行。", "40–60 分钟：用 `IMREAD_UNCHANGED` 检查原始深度的位深、通道、无效值和范围。检查 RGB 与深度的空间配准信息。相同分辨率不能单独证明二者已对齐。", "60–80 分钟：确认训练、调参、留出之间是否存在批次重叠、相邻钢轨段或重复文件。最好按采集批次或钢轨段隔离。若只能用原有同一个 validation 集，结果标为探索性，不另起一个 test 名称。", "80–100 分钟：清点两类真值，明确哪些图真实正常、哪些未标注。全黑掩膜可能代表空标注，只有标注规范确认后才能作 OK。对两条路线提供共同可评估 ID 清单，同时保留输入缺失与复核总数。", "100–120 分钟：输出 `audit.json`、`dev.csv`、`holdout.csv` 和 `exceptions.csv`。没有独立留出组时记录 `NO_INDEPENDENT_HOLDOUT`。此时后续真实分支只能做已披露的探索性复算。"]
+  code_reading_order: "清单字段定义 → `audit_manifest` → `check_groups` → 深度读取/配准审计 → `align_ids` → 输出分组与例外。"
+  expected_observations: "重复 ID、跨组、缺深度、UNKNOWN、缺真实正常样本各有诊断；没有独立留出明确 NO_INDEPENDENT_HOLDOUT。"
+  common_errors: "直接 zip 两个排序目录；相同分辨率误当配准证明；全黑 mask 未确认语义就标 OK；把曾看过开发图挪进独立留出；悄悄删掉未配对行。"
+  acceptance_explanation: "五类异常有具体样本/行号和状态；留出集不存在就如实标记，不改名伪装 test；共同可评估、输入缺失、复核数可对账。"
+  extension_thinking: "若多张相邻视频帧来自同一工件，提出按采集批次/轨段分组的替代划分，并说明只按图像随机切分会怎样偏乐观。"
+  result_files: ["runs/demo/d16/student/<run_id>/audit.json", "runs/demo/d16/student/<run_id>/dev.csv", "runs/demo/d16/student/<run_id>/holdout.csv", "runs/demo/d16/student/<run_id>/exceptions.csv"]

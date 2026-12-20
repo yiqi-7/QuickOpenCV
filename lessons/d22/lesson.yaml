@@ -29,3 +29,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d22"
+  problem_background: "在两路丢帧、乱序、重复与晚到的事件流中保持每帧最多配一次、未配项最终结算。"
+  core_principle_formula: "有共享 trigger_id 优先按键配对并校验时差；否则按同一时基重排，窗口内选绝对时间差最小未用帧。"
+  inputs: "A[0,40,80,120] ms、B[1,41,121] ms；窗2ms（含等号）；乱序容差5ms和有限队列。"
+  outputs: "pairs.csv、unmatched.csv、sync_metrics.json；配对/错配/未配/重复丢弃/P95与数量守恒。"
+  learning_stages: ["00–15 分钟：先手排 A 路 `[0,40,80,120]`、B 路 `[1,41,121]`，单位 ms。时间差窗口为 2 ms，等号算合格。这个窗口与 D21 的 0.5 ms 预算属于两个不同案例。", "15–35 分钟：按到达时间喂入两路记录，分别维护有限队列。若有共同触发编号，先按同编号配对，并检查时间差。编号冲突时记录原因，不可错配到下一编号。", "35–55 分钟：无共同编号但时基一致时，先在允许乱序范围内重排。对最早可决策帧，在时间窗内找绝对差最小且未使用的对侧帧。平局时先选较早时间，再按帧号。模拟真值 ID 只供评分。", "55–80 分钟：例如将最大乱序等待量设为 5 ms。仅在对侧已知进度超过候选窗和这段容差、主机等待超时，或收到流结束信号时结算未决项。队列满时记录溢出，退出前主动清空剩余项。", "80–100 分钟：依次注入漏帧、重复帧、乱序、超窗、未知时基和单路提前停止。逐次检查每帧至多用一次。相机重连时用新会话 ID，避免旧队列串入新流。", "100–120 分钟：导出 `pairs.csv`、`unmatched.csv`、`sync_metrics.json`。统计配对数、错配数、各路未配对数、重复丢弃数和有效时间差 P95。检查两路各自的数量守恒。"]
+  code_reading_order: "帧记录结构与时基 → `pushFrame` → `matchPending` → `flushExpired` → 事件注入序列 → 汇总守恒。"
+  expected_observations: "得到(0,1),(40,41),(120,121)，A80未配；差各1ms，P95=1ms；改变容忍范围内到达顺序不改配对。"
+  common_errors: "按到达顺序直接两两取帧导致错位；把曝光窗口当网络等待窗口；无限等待导致队列积压；立即超时把迟帧误作丢帧；重连未换session导致旧流污染。"
+  acceptance_explanation: "漏帧/乱序/重复/超窗/未知时基/单路结束都有结算；去重后每路唯一帧数=成功配对数+未配数；恰2000µs收、2001µs拒。"
+  extension_thinking: "构造密集歧义时间戳使局部贪心失效，讨论全局匹配或共享触发号如何消除歧义与增加系统依赖。"
+  result_files: ["runs/demo/d22/student/<run_id>/pairs.csv", "runs/demo/d22/student/<run_id>/unmatched.csv", "runs/demo/d22/student/<run_id>/sync_metrics.json"]

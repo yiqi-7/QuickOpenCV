@@ -29,3 +29,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d17"
+  problem_background: "把传统响应和分割分数接到同一面积与图像级状态接口，同时保留各自阈值和坐标定义。"
+  core_principle_formula: "先撤销网络填充/裁剪恢复评估网格；概率 p≥阈值二值化；最大连通域面积≥T 判 NG，失败状态优先 REVIEW。"
+  inputs: "传统灰度/响应与模型 logits 或概率分数图；预处理尺寸、激活/通道定义；同一 ROI 与评估网格。"
+  outputs: "classic.csv、model.csv、side_by_side.png，含状态、原因、面积、真值和预测。"
+  learning_stages: ["00–20 分钟：选一张开发图，写出原图、网络输入、网络输出、评估网格四种尺寸。沿用已验证的 DCPNet 预处理，若输入为 256×256，要逐项记录缩放、填充、插值和深度处理。", "20–40 分钟：确认主输出含义。二分类单通道 logits 按模型定义做一次 sigmoid，已经是概率就直接使用。若是多类输出按正式推理流程选通道。保存变换前后的范围。", "40–60 分钟：按记录撤销填充和裁剪，连续分数图按原评估约定插值。离散类别图或二值掩膜用最近邻。评估时两条路线使用同一坐标系、有效区域和面积单位。", "60–80 分钟：传统法固定 D05 响应阈值，模型先固定教学概率阈值，例如 `p >= 0.5`。这两个阈值含义不同。分别生成二值掩膜，再共用连通域与面积判定函数。", "80–100 分钟：保持同一评估尺度。若原始图像大小不同，先映射到预定的统一评估网格再量面积，记录该尺寸。最大连通域面积不小于 T 判 NG。对失败输入先检查状态，缺失、NaN、输出形状不符、定位失败都进入复核。", "100–120 分钟：输出 `classic.csv`、`model.csv` 和 `side_by_side.png`。每行给出 ID、真值、最大面积、判定和原因。逐项核对一张 OK、一张 NG 和一张故障图，缺失类别用独立玩具样例验证。"]
+  code_reading_order: "输入变换元数据 → `restoreScore` → `binarizeScore` → 共用连通域判定 → `evaluateImage` → 并排 CSV/图。"
+  expected_observations: "两块面积7和8、T=10，最大块规则判OK而总面积规则判NG；坏输入即使面积数字很大也REVIEW。"
+  common_errors: "重复 sigmoid 或漏做 sigmoid；分数类别通道错；二值图用线性插值；逐图 min-max 改变阈值含义；不同网格直接比面积；错误状态用零面积掩盖。"
+  acceptance_explanation: "主规则使用最大连通域并有记录；小块样例判 OK；一张 OK/NG/故障都能追到原始输入和变换。"
+  extension_thinking: "原图缩小一半宽高时，像素面积会约缩为四分之一；设计从物理尺度或评估网格换算面积阈值的方案，并标出需要的标定信息。"
+  result_files: ["runs/demo/d17/student/<run_id>/classic.csv", "runs/demo/d17/student/<run_id>/model.csv", "runs/demo/d17/student/<run_id>/side_by_side.png"]

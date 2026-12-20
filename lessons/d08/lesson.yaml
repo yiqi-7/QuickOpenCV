@@ -29,3 +29,17 @@ manual_checks:
   - "阅读中间图和 notes.md，确认实际观察与预测分开"
 reference_boundary: "reference/ 仅由显式 --ref 构建和运行，产物写入 runs/.../ref；不覆盖 student/work/notes/params，starter 中的 TODO 不调用 reference，参考通过不改变学生进度；演示、仿真、教学模型和回放数字必须标注 DEMO/FIXTURE/TEACHING/REPLAY。"
 upstream_integration: optional
+
+teaching:
+  spec_source: "docs/机器视觉与检测_25天实战与学习仓库指南.md#d08"
+  problem_background: "在预留棋盘图上求板相对相机位姿，验证变换方向、逆变换和像素投影。"
+  core_principle_formula: "solvePnP 给出 p_cam=R·p_board+t；逆变换 p_board=Rᵀ(p_cam−t)，齐次逆矩阵平移为 −Rᵀt。"
+  inputs: "预留图像角点、匹配其畸变状态的 K/D；角点索引拆成估姿点和 held-out 检查点。"
+  outputs: "pose.yml、axes.png、held_points.csv；真实尺度有独立尺时另做平面长度验证。"
+  learning_stages: ["00–20 分钟：加载预留照片和 `camera.yml`。用原始畸变图上的像素点匹配 K、D。若先去畸变，改用对应的新内参和零畸变，避免校正两次。", "20–40 分钟：按固定索引把棋盘角点分为估姿点与检查点。让估姿点分布在各区域。调用 `solvePnP`，失败时停止本图投影并记录原因。", "40–60 分钟：用 `Rodrigues` 把旋转向量转成 R。写出 `p_cam = R · p_board + t`。把板原点代入核对平移方向，检查可见点在相机前方。", "60–80 分钟：反向变换为 `Rᵀ` 和 `−Rᵀt`。把三个板上点先变到相机再变回去，确认结果回到原点集。再故意只把平移取负，观察非零旋转下的错误。", "80–100 分钟：用 `projectPoints` 绘制坐标轴和检查点。算未参与该次位姿拟合的角点误差，另报参与拟合的点。两个误差含义不同。", "100–120 分钟：保存 `pose.yml`、`axes.png`、`held_points.csv`。有独立已知长度时，再用同平面标尺验证。若没有，只报告像素误差和变换自洽性。"]
+  code_reading_order: "camera.yml 与预留角点 → `estimatePose`/solvePnP → `invertPose` → `projectAxes`/projectPoints → held-out 误差。"
+  expected_observations: "给定 fx=fy=500,cx=320,cy=240，点(0.1,0.2,1)投影为(370,340)；先验变换往返恢复原点；相机前方点 Z>0。"
+  common_errors: "把 t 解释成相机在板坐标位置；畸变图像却用零畸变或去畸变图重复使用原始 K/D；仅取负 t 而不旋转；估姿点与检查点混用。"
+  acceptance_explanation: "已知投影和非零旋转往返都正确；单像素没有深度/平面先验时只能约束一条射线，无法唯一求 3D 点。"
+  extension_thinking: "固定相机、移动标定板与固定板、移动相机分别列出哪些外参应变；加入已知平面标尺，说明可额外检验什么。"
+  result_files: ["runs/demo/d08/student/<run_id>/pose.yml", "runs/demo/d08/student/<run_id>/axes.png", "runs/demo/d08/student/<run_id>/held_points.csv"]
